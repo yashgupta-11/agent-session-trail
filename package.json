@@ -13,7 +13,17 @@
     "session history",
     "transcripts",
     "token usage",
-    "cost"
+    "cost",
+    "qwen code",
+    "kilo",
+    "roo code",
+    "copilot cli",
+    "continue",
+    "goose",
+    "coding-agent",
+    "session-history",
+    "token-usage",
+    "transcript"
   ],
   "homepage": "https://github.com/yashgupta-11/agent-session-trail#readme",
   "bugs": {

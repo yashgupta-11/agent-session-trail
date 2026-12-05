@@ -36,7 +36,7 @@ export const USER_FIELDS = withEnvelope(
 );
 
 export const ASSISTANT_FIELDS = withEnvelope(
-  'message', 'thinkingDurationMs', 'apiBlockIndex', 'requestId', 'requestedModel', 'advisorModel', 'effort',
+  'message', 'thinkingDurationMs', 'apiBlockIndex', 'requestId', 'requestSessionId', 'requestedModel', 'advisorModel', 'effort',
   'perTurnEffort', 'thinkingDisplay', 'serverClassifierRequest', 'requestRef', 'promptCacheRequested',
   'attributionAgent', 'madeBy', 'toolInputStreamMs', 'wireToolInputs', 'wireIngestContext', 'attributionSkill',
   'attributionMcpServer', 'attributionMcpTool', 'isAbortedMidStream', 'staysIfReplyIsCut', 'isApiErrorMessage',

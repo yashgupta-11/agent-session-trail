@@ -7,6 +7,7 @@ All notable changes to this package are listed here, newest first. Versions foll
 ### Fixed
 
 - Codex: a rollout that holds its history by reference (`history_base` in its session metadata, written for forks and reverted threads) was read as its own records only, with the history it continues missing. The referenced rollouts are now read up to the reference point, a chain of forks included, and their records come before the rollout's own, marked with the new optional event field `inheritedFrom`. Records are cut by record number where the lines carry one, else by byte offset. Inherited records give no usage events, so usage totals do not change. A referenced rollout that is missing, compressed, too short, has a gap or forms a loop gives one `read_error` unknown event saying why, and the rollout is read with its own records only; `doctor` reports these in a note (`historyNotRead`), not as drift.
+- Claude Code: `requestSessionId` on assistant records (written by recent Claude Code versions) is a known field, so `doctor --strict` no longer reports it as drift.
 
 ## 0.1.0 (2026-12-05)
 

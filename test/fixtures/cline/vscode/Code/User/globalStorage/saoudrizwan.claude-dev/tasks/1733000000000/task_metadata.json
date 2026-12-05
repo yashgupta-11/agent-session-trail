@@ -1,0 +1,36 @@
+{
+  "files_in_context": [
+    {
+      "path": "src/server.ts",
+      "record_state": "active",
+      "record_source": "read_tool",
+      "cline_read_date": 1733000006000,
+      "cline_edit_date": null
+    }
+  ],
+  "model_usage": [
+    {
+      "ts": 1733000000000,
+      "model_id": "claude-sonnet-4-5",
+      "model_provider_id": "anthropic",
+      "mode": "act"
+    },
+    {
+      "ts": 1733000007000,
+      "model_id": "gpt-demo",
+      "model_provider_id": "openai",
+      "mode": "act"
+    }
+  ],
+  "environment_history": [
+    {
+      "ts": 1733000000000,
+      "os_name": "darwin",
+      "os_version": "25.0",
+      "os_arch": "arm64",
+      "host_name": "Visual Studio Code",
+      "host_version": "1.106.0",
+      "cline_version": "3.38.0"
+    }
+  ]
+}

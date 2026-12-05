@@ -1,0 +1,29 @@
+{
+  "sessionId": "99999999-9999-4999-8999-999999999999",
+  "projectHash": "daeb20c477630f4af276df73ee32f4d3ba2ff8c264cda464ecd965458f2a734b",
+  "startTime": "2025-08-10T12:00:00.000Z",
+  "lastUpdated": "2025-08-10T12:01:00.000Z",
+  "messages": [
+    {
+      "id": "ou1",
+      "timestamp": "2025-08-10T12:00:05.000Z",
+      "type": "user",
+      "content": "List the scripts."
+    },
+    {
+      "id": "og1",
+      "timestamp": "2025-08-10T12:00:10.000Z",
+      "type": "gemini",
+      "content": "build, test, lint.",
+      "tokens": {
+        "input": 1500,
+        "output": 12,
+        "cached": 500,
+        "thoughts": 0,
+        "tool": 0,
+        "total": 1512
+      },
+      "model": "qwen3-coder-plus"
+    }
+  ]
+}

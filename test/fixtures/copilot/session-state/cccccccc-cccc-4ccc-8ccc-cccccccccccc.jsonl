@@ -1,0 +1,9 @@
+{"type":"session.start","data":{"sessionId":"cccccccc-cccc-4ccc-8ccc-cccccccccccc","version":1,"producer":"copilot-agent","copilotVersion":"0.0.330","startTime":"2025-09-10T08:00:00.000Z","selectedModel":"gpt-4.1"},"id":"e-1","timestamp":"2025-09-10T08:00:00.000Z","parentId":null}
+{"type":"user.message","data":{"content":"List the files","attachments":[]},"id":"e-2","timestamp":"2025-09-10T08:00:01.000Z","parentId":"e-1"}
+{"type":"assistant.turn_start","data":{"turnId":"0"},"id":"e-3","timestamp":"2025-09-10T08:00:02.000Z","parentId":"e-2"}
+{"type":"tool.execution_start","data":{"toolCallId":"call-c1","toolName":"bash","arguments":{"command":"ls"}},"id":"e-4","timestamp":"2025-09-10T08:00:03.000Z","parentId":"e-3"}
+{"type":"assistant.message","data":{"messageId":"m-c1","content":"","toolRequests":[{"toolCallId":"call-c1","name":"bash","arguments":{"command":"ls"}}]},"id":"e-5","timestamp":"2025-09-10T08:00:04.000Z","parentId":"e-4"}
+{"type":"tool.execution_complete","data":{"toolCallId":"call-c1","success":true,"result":{"content":"a.txt\nb.txt\n"}},"id":"e-6","timestamp":"2025-09-10T08:00:05.000Z","parentId":"e-5"}
+{"type":"assistant.message","data":{"messageId":"m-c2","content":"Two files.","toolRequests":[],"parentToolCallId":"call-c0"},"id":"e-7","timestamp":"2025-09-10T08:00:06.000Z","parentId":"e-6"}
+{"type":"assistant.turn_end","data":{"turnId":"0"},"id":"e-8","timestamp":"2025-09-10T08:00:07.000Z","parentId":"e-7"}
+{"type":"session.shutdown","data":{"shutdownType":"routine","sessionStartTime":1757491200000,"totalApiDurationMs":900,"codeChanges":{"linesAdded":0,"linesRemoved":0,"filesModified":[]},"currentModel":"gpt-4.1","modelMetrics":{"gpt-4.1":{"requests":{"count":2,"cost":1}}},"tokenDetails":{"input":{"tokenCount":400},"cache_read":{"tokenCount":100},"cache_write":{"tokenCount":0},"output":{"tokenCount":50}}},"id":"e-9","timestamp":"2025-09-10T08:00:08.000Z","parentId":"e-8"}

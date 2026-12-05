@@ -1,0 +1,2 @@
+{"type":"session.start","data":{"sessionId":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","version":1,"producer":"copilot-agent","copilotVersion":"1.0.20","startTime":"2026-03-01T12:00:00.000Z","context":{"cwd":"/work/other"}},"id":"e-1","timestamp":"2026-03-01T12:00:00.000Z","parentId":null}
+{"type":"user.message","data":{"content":"Hello"},"id":"e-2","timestamp":"2026-03-01T12:00:01.000Z","parentId":"e-1"}

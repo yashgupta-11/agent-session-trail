@@ -1,0 +1,4 @@
+{"description":"Add a README","working_dir":"/work/demo","schedule_id":null,"message_count":2,"total_tokens":900,"input_tokens":800,"output_tokens":100,"accumulated_total_tokens":2600,"accumulated_input_tokens":2400,"accumulated_output_tokens":200,"extension_data":{}}
+{"id":"msg1","role":"user","created":1740830400,"content":[{"type":"text","text":"Add a README."}]}
+{"id":"msg2","role":"assistant","created":1740830410,"content":[{"type":"text","text":"Writing it."},{"type":"toolRequest","id":"call_1","toolCall":{"status":"success","value":{"name":"developer__text_editor","arguments":{"command":"write","path":"README.md"}}}}],"metadata":{"userVisible":true,"agentVisible":true}}
+{"id":"msg3","role":"user","created":1740830420,"content":[{"type":"toolResponse","id":"call_1","toolResult":{"status":"success","value":[{"type":"text","text":"written"}]}}]}

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "updated_at": "2026-07-01T10:05:00.000Z",
+  "agent": "lead",
+  "sessionId": "1784000000000_demo1",
+  "origin": {
+    "source": "cli",
+    "mode": "user",
+    "sessionId": "1784000000000_demo1",
+    "version": "2.5.0"
+  },
+  "messages": [
+    {
+      "id": "msg_u1",
+      "role": "user",
+      "ts": 1782900000000,
+      "content": [
+        {
+          "type": "text",
+          "text": "<user_input mode=\"act\">Add a health check endpoint</user_input>"
+        },
+        {
+          "type": "file",
+          "path": "/work/demo/src/server.ts",
+          "content": "export const app = express()"
+        }
+      ]
+    },
+    {
+      "id": "msg_a1",
+      "role": "assistant",
+      "ts": 1782900005000,
+      "modelInfo": {
+        "id": "claude-sonnet-4-5",
+        "provider": "anthropic",
+        "family": "claude"
+      },
+      "metrics": {
+        "inputTokens": 12000,
+        "outputTokens": 300,
+        "cacheReadTokens": 9000,
+        "cacheWriteTokens": 2000,
+        "cost": 0.0123
+      },
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Check the routes, then add one.",
+          "signature": "sig-demo"
+        },
+        {
+          "type": "redacted_thinking",
+          "data": "opaque"
+        },
+        {
+          "type": "text",
+          "text": "Reading the server and asking a scout for the tests."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_s1",
+          "name": "read_files",
+          "input": {
+            "file_paths": [
+              "src/server.ts"
+            ]
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_s2",
+          "name": "spawn_agent",
+          "input": {
+            "task": "Find the test folder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msg_u2",
+      "role": "user",
+      "ts": 1782900006000,
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_s1",
+          "name": "read_files",
+          "content": [
+            {
+              "type": "text",
+              "text": "export const app = express()"
+            },
+            {
+              "type": "image",
+              "data": "iVBORw0KGgo=",
+              "mediaType": "image/png"
+            }
+          ]
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_s2",
+          "name": "spawn_agent",
+          "content": "The tests live in test/.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "id": "msg_u3",
+      "role": "user",
+      "ts": 1782900007000,
+      "metadata": {
+        "kind": "recovery_notice"
+      },
+      "content": "The previous response was cut off; continue."
+    },
+    {
+      "id": "msg_a2",
+      "role": "assistant",
+      "ts": 1782900010000,
+      "modelInfo": {
+        "id": "claude-sonnet-4-5",
+        "provider": "anthropic"
+      },
+      "metrics": {
+        "inputTokens": 15000,
+        "outputTokens": 120,
+        "cacheReadTokens": 14000,
+        "cacheWriteTokens": 0,
+        "cost": 0.006
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Added a /health route."
+        }
+      ]
+    }
+  ],
+  "system_prompt": "You are a coding agent."
+}

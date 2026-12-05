@@ -1,0 +1,3 @@
+{"description":"Drift canary","working_dir":"/work/demo","message_count":1,"extension_data":{},"warp_factor":9}
+{"id":"m1","role":"user","created":1740830400,"content":[{"type":"text","text":"hi"},{"type":"hologram","data":"x"}],"mood":"curious"}
+{"id":"m2","role":"narrator","created":1740830401,"content":[]}

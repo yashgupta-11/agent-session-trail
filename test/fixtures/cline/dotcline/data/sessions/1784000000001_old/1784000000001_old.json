@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "session_id": "1784000000001_old",
+  "source": "cli",
+  "pid": 7,
+  "started_at": "2026-06-01T09:00:00.000Z",
+  "status": "failed",
+  "interactive": false,
+  "provider": "openrouter",
+  "model": "demo/model-a",
+  "cwd": "/work/other",
+  "workspace_root": "/work/other",
+  "enable_tools": true,
+  "enable_spawn": false,
+  "enable_teams": false,
+  "metadata": {
+    "usage": {
+      "inputTokens": 900,
+      "outputTokens": 40,
+      "cacheReadTokens": 100,
+      "cacheWriteTokens": 0,
+      "totalCost": 0.0005
+    }
+  }
+}

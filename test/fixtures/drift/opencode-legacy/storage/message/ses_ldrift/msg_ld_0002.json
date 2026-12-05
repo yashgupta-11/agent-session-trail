@@ -1,0 +1,1 @@
+{"id":"msg_ld_0002","sessionID":"ses_ldrift","role":"assistant","time":{"created":1769000001000},"parentID":"msg_ld_0001","modelID":"claude-sonnet-4","providerID":"anthropic","mode":"build","path":{"cwd":"/work/demo","root":"/work/demo"},"cost":0,"tokens":{"input":10,"output":[5],"reasoning":0,"cache":{"read":0,"write":0}}}

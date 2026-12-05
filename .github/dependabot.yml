@@ -1,0 +1,19 @@
+# Weekly update pull requests for the pinned GitHub Actions (their commit
+# SHAs) and for the npm development dependencies. The package itself has no
+# runtime dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # The Node types stay on the lowest supported Node line (22), so the
+      # compiler rejects an API that only a newer Node has. A major bump of the
+      # types would hide exactly that mistake.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']

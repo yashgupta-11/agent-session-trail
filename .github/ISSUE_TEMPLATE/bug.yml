@@ -1,0 +1,45 @@
+name: Bug report
+description: Wrong output, a crash, or a session that is read wrongly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got. Do not paste session content; it can hold private code and secrets.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and agent version
+      placeholder: Claude Code 2.1.300
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: agent-session-trail version
+      description: Output of `npx agent-session-trail --version`.
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: doctor output
+      description: Output of `npx agent-session-trail doctor --redact`, which replaces every file path with the agent name and a short hash.
+      render: text

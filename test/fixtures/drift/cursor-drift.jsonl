@@ -1,0 +1,4 @@
+{"role":"user","message":{"content":[{"type":"text","text":"<user_query>Explain the build</user_query>"}]},"metadata":{"requestId":"r1"}}
+{"role":"assistant","message":{"content":[{"type":"custom_block","text":"new block"},{"type":"tool_use","name":"Read","input":{"path":"a"},"callKind":"read"}]}}
+{"type":"turn_ended","status":"cancelled"}
+{"type":"new_marker"}

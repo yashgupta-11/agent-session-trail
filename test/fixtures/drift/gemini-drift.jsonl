@@ -1,0 +1,5 @@
+{"sessionId":"eeeeeeee-5555-4555-8555-555555555555","projectHash":"111b1182b4b056ca80f7335964bf62c7940d4990fccce4f5b91db3170297fb04","startTime":"2026-11-20T10:00:00.000Z","lastUpdated":"2026-11-20T10:00:00.000Z","kind":"main","flavor":"x"}
+{"id":"x1","timestamp":"2026-11-20T10:00:01.000Z","type":"telepathy","content":"..."}
+{"id":"x2","timestamp":"2026-11-20T10:00:02.000Z","type":"gemini","content":[{"text":"hi"},{"hologram":{}}],"tokens":{"input":"12","output":1,"cached":0,"total":13},"model":"gemini-9","sentiment":"calm"}
+{"$teleport":{}}
+{"$patch":{"id":"x2","shimmer":true}}

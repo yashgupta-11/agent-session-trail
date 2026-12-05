@@ -1,0 +1,1 @@
+{"id":"prt_j3","sessionID":"ses_json1","messageID":"msg_json_0002","type":"tool","callID":"toolu_j1","tool":"read","state":{"status":"completed","input":{"filePath":"/work/demo/package.json"},"output":"{\"scripts\":{\"build\":\"tsc\"}}","title":"package.json","metadata":{},"time":{"start":1762000002000,"end":1762000003000}}}

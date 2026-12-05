@@ -1,0 +1,33 @@
+{
+  "sessionId": "88888888-8888-4888-8888-888888888889",
+  "title": "Drift canary",
+  "workspaceDirectory": "/work/demo",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          { "type": "text", "text": "Add a health check." },
+          { "type": "hologram", "data": "x" }
+        ]
+      },
+      "contextItems": []
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Done.",
+        "futureField": 1,
+        "usage": { "promptTokens": "12", "completionTokens": 3, "teleportTokens": 1 }
+      },
+      "contextItems": [],
+      "newItemField": true
+    },
+    {
+      "message": { "role": "narrator", "content": "?" },
+      "contextItems": []
+    },
+    "not an object"
+  ],
+  "quantumMode": true
+}

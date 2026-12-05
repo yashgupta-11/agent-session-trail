@@ -1,0 +1,3 @@
+CREATE TABLE ItemTable (key TEXT UNIQUE ON CONFLICT REPLACE, value BLOB);
+INSERT INTO ItemTable (key, value) VALUES ('RooVeterinaryInc.roo-cline', '{"taskHistory": [{"id": "1754006400000", "number": 1, "ts": 1754006400990, "task": "Rename the config loader", "tokensIn": 9770, "tokensOut": 195, "cacheWrites": 3000, "cacheReads": 14000, "totalCost": 0.0161, "size": 1024, "workspace": "/work/old"}, {"id": "0b8c7d3e-1111-4aaa-8bbb-000000000001", "number": 1, "ts": 1772323200000, "task": "stale copy in globalState", "tokensIn": 0, "tokensOut": 0, "totalCost": 0, "workspace": "/stale"}], "mode": "code"}');
+INSERT INTO ItemTable (key, value) VALUES ('workbench.panel.markers.hidden', '[]');

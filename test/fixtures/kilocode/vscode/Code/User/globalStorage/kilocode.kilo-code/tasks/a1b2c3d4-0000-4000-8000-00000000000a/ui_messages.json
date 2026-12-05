@@ -1,0 +1,31 @@
+[
+  {
+    "ts": 1764547200000,
+    "type": "say",
+    "say": "text",
+    "text": "Refactor the router"
+  },
+  {
+    "ts": 1764547200100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"openai\",\"tokensIn\":20000,\"tokensOut\":400,\"cacheWrites\":0,\"cacheReads\":15000,\"cost\":0.03,\"usageMissing\":false,\"inferenceProvider\":\"Anthropic\"}"
+  },
+  {
+    "ts": 1764547200400,
+    "type": "ask",
+    "ask": "payment_required_prompt",
+    "text": "{\"title\":\"Low balance\"}",
+    "metadata": {
+      "kiloCode": {
+        "note": "x"
+      }
+    }
+  },
+  {
+    "ts": 1764547200500,
+    "type": "ask",
+    "ask": "report_bug",
+    "text": "{}"
+  }
+]

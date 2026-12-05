@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+.env
+.env.*
+*.pem
+.claude/
+node_modules/
+dist/
+coverage/
+.test-build/

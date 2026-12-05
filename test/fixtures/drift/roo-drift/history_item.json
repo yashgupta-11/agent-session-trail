@@ -1,0 +1,10 @@
+{
+  "id": "roo-drift",
+  "number": 1,
+  "ts": 1772323200000,
+  "task": "drift",
+  "tokensIn": 0,
+  "tokensOut": 0,
+  "totalCost": 0,
+  "colour": "blue"
+}

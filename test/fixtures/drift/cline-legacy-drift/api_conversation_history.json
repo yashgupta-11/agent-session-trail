@@ -1,0 +1,1 @@
+[{"role":"user","ts":1733100000000,"content":[{"type":"text","text":"<task>\nDemo\n</task>"}]},{"role":"assistant","ts":1733100001000,"content":[{"type":"hologram","payload":"x"},{"type":"text","text":"ok","tone":"calm"}],"priority":"high"}]

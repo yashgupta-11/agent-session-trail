@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "updated_at": "2026-07-01T10:02:00.000Z",
+  "agent": "subagent",
+  "sessionId": "1784000000000_demo1__scout",
+  "taskType": "subagent_task",
+  "origin": {
+    "source": "cli",
+    "mode": "user",
+    "sessionId": "1784000000000_demo1__scout",
+    "parentThreadId": "1784000000000_demo1",
+    "subagent": "scout",
+    "version": "2.5.0"
+  },
+  "messages": [
+    {
+      "id": "msg_s0",
+      "role": "user",
+      "ts": 1782900005500,
+      "content": "Find the test folder"
+    },
+    {
+      "id": "msg_s1",
+      "role": "assistant",
+      "ts": 1782900005800,
+      "modelInfo": {
+        "id": "claude-haiku-4-5",
+        "provider": "anthropic"
+      },
+      "metrics": {
+        "inputTokens": 3000,
+        "outputTokens": 50,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "cost": 0.001
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The tests live in test/."
+        }
+      ]
+    }
+  ]
+}

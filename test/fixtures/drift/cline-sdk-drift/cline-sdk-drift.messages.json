@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updated_at": "2026-07-02T00:00:00.000Z",
+  "agent": "lead",
+  "sessionId": "cline-sdk-drift",
+  "origin": {
+    "source": "cli",
+    "mode": "user",
+    "sessionId": "cline-sdk-drift",
+    "version": "9.9.9",
+    "region": "eu"
+  },
+  "messages": [
+    {
+      "id": "d1",
+      "role": "user",
+      "content": "hello",
+      "priority": "high"
+    },
+    {
+      "id": "d2",
+      "role": "assistant",
+      "metrics": {
+        "inputTokens": "500",
+        "outputTokens": 3,
+        "latencyMs": 12
+      },
+      "content": [
+        {
+          "type": "hologram"
+        },
+        {
+          "type": "text",
+          "text": "hi"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "role": "tool",
+      "content": "canary"
+    }
+  ]
+}

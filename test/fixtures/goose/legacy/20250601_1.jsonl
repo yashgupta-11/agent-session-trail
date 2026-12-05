@@ -1,0 +1,2 @@
+{"description":"Fix the date test","working_dir":"/work/demo","message_count":1,"accumulated_total_tokens":4500,"accumulated_input_tokens":4000,"accumulated_output_tokens":500,"extension_data":{}}
+{"id":"m1","role":"user","created":1748768400,"content":[{"type":"text","text":"Fix the failing date test."}]}

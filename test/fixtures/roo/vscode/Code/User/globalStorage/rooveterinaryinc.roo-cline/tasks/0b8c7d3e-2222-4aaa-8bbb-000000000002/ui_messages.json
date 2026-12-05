@@ -1,0 +1,20 @@
+[
+  {
+    "ts": 1772323202000,
+    "type": "say",
+    "say": "text",
+    "text": "Add tests for /health"
+  },
+  {
+    "ts": 1772323202100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"anthropic\",\"tokensIn\":500,\"tokensOut\":20,\"cacheWrites\":0,\"cacheReads\":0,\"cost\":0.0005}"
+  },
+  {
+    "ts": 1772323202300,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"anthropic\",\"tokensIn\":30,\"tokensOut\":40,\"cacheWrites\":0,\"cacheReads\":5000,\"cost\":0.001}"
+  }
+]

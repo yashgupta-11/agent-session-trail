@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "updatedAt": 1772323201600,
+  "entries": [
+    {
+      "id": "0b8c7d3e-1111-4aaa-8bbb-000000000001",
+      "number": 1,
+      "ts": 1772323201500,
+      "task": "Add a health check endpoint",
+      "tokensIn": 31000,
+      "tokensOut": 550,
+      "cacheWrites": 2000,
+      "cacheReads": 21000,
+      "totalCost": 0.034,
+      "size": 8192,
+      "workspace": "/work/demo",
+      "mode": "orchestrator",
+      "status": "completed",
+      "childIds": [
+        "0b8c7d3e-2222-4aaa-8bbb-000000000002"
+      ],
+      "completedByChildId": "0b8c7d3e-2222-4aaa-8bbb-000000000002"
+    }
+  ]
+}

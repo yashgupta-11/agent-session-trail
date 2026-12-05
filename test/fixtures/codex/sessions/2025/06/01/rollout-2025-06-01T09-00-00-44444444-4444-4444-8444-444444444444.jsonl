@@ -1,0 +1,10 @@
+{"id":"44444444-4444-4444-8444-444444444444","timestamp":"2025-06-01T09:00:00.000Z","instructions":null,"git":{"commit_hash":"fedcba9876543210fedcba9876543210fedcba98","branch":"main","repository_url":"https://example.com/demo.git"}}
+{"record_type":"state"}
+{"type":"message","role":"user","content":[{"type":"input_text","text":"List the files here."}]}
+{"type":"reasoning","id":"rs_legacy1","summary":[],"encrypted_content":"gAAAAABlegacy"}
+{"type":"function_call","name":"shell","arguments":"{\"command\":[\"ls\"]}","call_id":"call_LEG1"}
+{"record_type":"state"}
+{"type":"function_call_output","call_id":"call_LEG1","output":"{\"output\":\"README.md\\nsrc\\n\",\"metadata\":{\"exit_code\":0,\"duration_seconds\":0.1}}"}
+{"type":"local_shell_call","id":"lsh_1","call_id":"call_LEG2","status":"completed","action":{"type":"exec","command":["cat","README.md"]}}
+{"type":"function_call_output","call_id":"call_LEG2","output":"{\"output\":\"no such file\",\"metadata\":{\"exit_code\":1,\"duration_seconds\":0.1}}"}
+{"type":"message","role":"assistant","content":[{"type":"output_text","text":"There is a README and a src folder."}]}

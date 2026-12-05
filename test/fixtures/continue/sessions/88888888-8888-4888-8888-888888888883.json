@@ -1,0 +1,51 @@
+{
+  "sessionId": "88888888-8888-4888-8888-888888888883",
+  "title": "Refactor the router",
+  "workspaceDirectory": "/work/demo",
+  "history": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Summary: split routes into modules; tests pass."
+      },
+      "contextItems": [],
+      "conversationSummary": "Summary: split routes into modules; tests pass."
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": "Now add a 404 handler."
+      },
+      "contextItems": [],
+      "editorState": "Now add a 404 handler."
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Added a 404 handler.",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "model": "claude-sonnet-4-5",
+          "cost_cents": 1
+        }
+      },
+      "contextItems": []
+    }
+  ],
+  "usage": {
+    "totalCost": 0.5,
+    "promptTokens": 25100,
+    "completionTokens": 4520,
+    "promptTokensDetails": {
+      "cachedTokens": 6000,
+      "cacheWriteTokens": 1000
+    }
+  }
+}

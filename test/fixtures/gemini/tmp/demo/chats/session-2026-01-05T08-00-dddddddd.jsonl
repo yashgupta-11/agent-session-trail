@@ -1,0 +1,5 @@
+{"sessionId":"dddddddd-4444-4444-8444-444444444444","projectHash":"111b1182b4b056ca80f7335964bf62c7940d4990fccce4f5b91db3170297fb04","startTime":"2026-01-05T08:00:00.000Z","lastUpdated":"2026-01-05T08:00:10.000Z","kind":"main"}
+{"id":"mu1","timestamp":"2026-01-05T08:00:05.000Z","type":"user","content":"Bump the version."}
+{"id":"mg1","timestamp":"2026-01-05T08:00:10.000Z","type":"gemini","content":"Bumped to 1.2.0.","tokens":{"input":2000,"output":10,"cached":0,"thoughts":0,"tool":0,"total":2010},"model":"gemini-2.5-flash"}
+{"$set":{"sessionId":"dddddddd-4444-4444-8444-444444444444"}}
+{"id":"mu2","timestamp":"2026-01-06T09:00:00.000Z","type":"user","content":"Tag the release."}

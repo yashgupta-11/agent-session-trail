@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "session_id": "1784000000000_demo1",
+  "source": "cli",
+  "pid": 4242,
+  "started_at": "2026-07-01T10:00:00.000Z",
+  "ended_at": "2026-07-01T10:05:00.000Z",
+  "exit_code": 0,
+  "status": "completed",
+  "interactive": true,
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-5",
+  "cwd": "/work/demo",
+  "workspace_root": "/work/demo",
+  "enable_tools": true,
+  "enable_spawn": true,
+  "enable_teams": false,
+  "prompt": "Add a health check endpoint",
+  "metadata": {
+    "title": "Add a health check endpoint",
+    "mode": "act",
+    "sessionHistoryOrigin": {
+      "mode": "user",
+      "version": "2.5.0"
+    },
+    "usage": {
+      "inputTokens": 27000,
+      "outputTokens": 420,
+      "cacheReadTokens": 23000,
+      "cacheWriteTokens": 2000,
+      "totalCost": 0.0183
+    }
+  },
+  "messages_path": "/home/demo/.cline/data/sessions/1784000000000_demo1/1784000000000_demo1.messages.json"
+}

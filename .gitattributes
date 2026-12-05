@@ -1,0 +1,16 @@
+# Every text file is stored and checked out with LF line endings on every OS.
+# Session fixtures are line-delimited JSON: a CRLF checkout on Windows would
+# change their byte sizes and line content and make tests depend on the OS.
+* text=auto eol=lf
+
+# Binary formats an agent may write; never converted. No such file is
+# committed today (SQLite fixtures are .sql text built at test time).
+*.db binary
+*.sqlite binary
+*.vscdb binary
+*.zst binary
+*.pb binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary

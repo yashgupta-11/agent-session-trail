@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "updated_at": "2026-06-01T09:01:00.000Z",
+  "agent": "lead",
+  "sessionId": "1784000000001_old",
+  "origin": {
+    "source": "cli",
+    "mode": "user",
+    "sessionId": "1784000000001_old"
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarise the README"
+    },
+    {
+      "role": "assistant",
+      "content": "It describes a demo app."
+    }
+  ]
+}

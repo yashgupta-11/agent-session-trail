@@ -1,0 +1,80 @@
+[
+  {
+    "ts": 1772323200000,
+    "type": "say",
+    "say": "text",
+    "text": "Add a health check endpoint",
+    "images": []
+  },
+  {
+    "ts": 1772323200100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"anthropic\",\"tokensIn\":12000,\"tokensOut\":300,\"cacheWrites\":2000,\"cacheReads\":9000,\"cost\":0.02}"
+  },
+  {
+    "ts": 1772323200400,
+    "type": "ask",
+    "ask": "tool",
+    "text": "{\"tool\":\"readFile\",\"path\":\"src/server.ts\"}",
+    "partial": false,
+    "isAnswered": true
+  },
+  {
+    "ts": 1772323200500,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"openai\",\"tokensIn\":15000,\"tokensOut\":200,\"cacheWrites\":0,\"cacheReads\":12000,\"cost\":0.01}"
+  },
+  {
+    "ts": 1772323200800,
+    "type": "say",
+    "say": "subtask_result",
+    "text": "Tests added"
+  },
+  {
+    "ts": 1772323200900,
+    "type": "say",
+    "say": "condense_context",
+    "partial": false,
+    "contextCondense": {
+      "cost": 0.003,
+      "prevContextTokens": 50000,
+      "newContextTokens": 4000,
+      "summary": "Built /health; tests delegated.",
+      "condenseId": "c1"
+    }
+  },
+  {
+    "ts": 1772323201000,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"openai\",\"tokensIn\":4000,\"tokensOut\":50,\"cacheWrites\":0,\"cacheReads\":0,\"cost\":0.001,\"cancelReason\":\"streaming_failed\",\"streamingFailedMessage\":\"connection reset\"}"
+  },
+  {
+    "ts": 1772323201300,
+    "type": "say",
+    "say": "error",
+    "text": "Roo tried to use write_to_file without a path."
+  },
+  {
+    "ts": 1772323201400,
+    "type": "say",
+    "say": "sliding_window_truncation",
+    "contextTruncation": {
+      "truncationId": "t1",
+      "messagesRemoved": 2,
+      "prevContextTokens": 9000,
+      "newContextTokens": 5000
+    }
+  },
+  {
+    "ts": 1772323201500,
+    "type": "say",
+    "say": "completion_result",
+    "text": "Added /health and its tests.",
+    "checkpoint": {
+      "hash": "abc"
+    }
+  }
+]

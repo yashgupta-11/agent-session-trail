@@ -1,0 +1,165 @@
+[
+  {
+    "role": "user",
+    "ts": 1772323200200,
+    "condenseParent": "c1",
+    "content": [
+      {
+        "type": "text",
+        "text": "<task>\nAdd a health check endpoint\n</task>"
+      },
+      {
+        "type": "text",
+        "text": "<environment_details>\n# Current Time\n2026-03-01\n\n# Current Mode\n<slug>orchestrator</slug>\n<name>Orchestrator</name>\n<model>claude-sonnet-4-5</model>\n</environment_details>"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "ts": 1772323200300,
+    "id": "msg_roo_1",
+    "condenseParent": "c1",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "Read the routes first.",
+        "signature": "sig1"
+      },
+      {
+        "type": "text",
+        "text": "I will read the server."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_r1",
+        "name": "read_file",
+        "input": {
+          "path": "src/server.ts"
+        }
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "ts": 1772323200600,
+    "condenseParent": "c1",
+    "content": [
+      {
+        "type": "tool_result",
+        "tool_use_id": "toolu_r1",
+        "content": "export const app = express()"
+      },
+      {
+        "type": "text",
+        "text": "<environment_details>\n# Current Time\n2026-03-01\n\n# Current Mode\n<slug>orchestrator</slug>\n<name>Orchestrator</name>\n<model>gpt-5</model>\n</environment_details>"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "ts": 1772323200700,
+    "id": "resp_roo_2",
+    "condenseParent": "c1",
+    "content": [
+      {
+        "type": "reasoning",
+        "summary": [
+          {
+            "type": "summary_text",
+            "text": "Tests belong in a subtask."
+          }
+        ],
+        "encrypted_content": "gAAAA-demo"
+      },
+      {
+        "type": "text",
+        "text": "Delegating the tests."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_r2",
+        "name": "new_task",
+        "input": {
+          "mode": "code",
+          "message": "Add tests for /health"
+        }
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "ts": 1772323200901,
+    "isSummary": true,
+    "condenseId": "c1",
+    "content": [
+      {
+        "type": "text",
+        "text": "## Conversation Summary\nBuilt /health; tests delegated."
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "ts": 1772323201100,
+    "content": [
+      {
+        "type": "tool_result",
+        "tool_use_id": "toolu_r2",
+        "content": [
+          {
+            "type": "text",
+            "text": "Tests added"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "<environment_details>\n# Current Time\n2026-03-01\n\n# Current Mode\n<slug>orchestrator</slug>\n<name>Orchestrator</name>\n<model>gpt-5</model>\n</environment_details>"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "ts": 1772323201200,
+    "id": "resp_roo_3",
+    "reasoning_details": [
+      {
+        "type": "reasoning.text",
+        "text": "Check the subtask result.",
+        "format": "unknown",
+        "index": 0
+      }
+    ],
+    "content": [
+      {
+        "type": "text",
+        "text": "Both parts are done."
+      },
+      {
+        "type": "thoughtSignature",
+        "thoughtSignature": "c2lnbmF0dXJl"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "ts": 1772323201399,
+    "isTruncationMarker": true,
+    "truncationId": "t1",
+    "content": "[Sliding window truncation: 2 messages hidden to reduce context]"
+  },
+  {
+    "role": "user",
+    "ts": 1772323201450,
+    "content": [
+      {
+        "type": "text",
+        "text": "<feedback>\nAlso log the uptime.\n</feedback>"
+      },
+      {
+        "type": "text",
+        "text": "<environment_details>\n# Current Time\n2026-03-01\n\n# Current Mode\n<slug>orchestrator</slug>\n<name>Orchestrator</name>\n<model>gpt-5</model>\n</environment_details>"
+      }
+    ]
+  }
+]

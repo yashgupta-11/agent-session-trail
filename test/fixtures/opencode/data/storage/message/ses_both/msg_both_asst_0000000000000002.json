@@ -1,0 +1,1 @@
+{"id":"msg_both_asst_0000000000000002","sessionID":"ses_both","role":"assistant","time":{"created":1763000001000,"completed":1763000005000},"parentID":"msg_both_user_0000000000000001","modelID":"gpt-5","providerID":"openai","mode":"build","path":{"cwd":"/work/demo","root":"/work/demo"},"cost":0,"tokens":{"input":900,"output":120,"reasoning":64,"cache":{"read":2048,"write":0}}}

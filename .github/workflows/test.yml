@@ -1,0 +1,107 @@
+# Tests on every supported Node line (22, 24, 26) on Linux, macOS and Windows,
+# where the agents keep their history in different folders (Application
+# Support, APPDATA, LOCALAPPDATA, XDG). Two extra Linux jobs: Node 22.13.0, the
+# lowest version package.json supports, and Node 22.12.0, which has no
+# node:sqlite, so the path where SQLite stores become "not checked" stays tested
+# although no supported Node takes it. A package job checks what npm would
+# publish.
+#
+# Actions are pinned to commit SHAs (the tag is in the comment) and kept current
+# by Dependabot, so a moved tag cannot change what runs. Pushes run on main
+# only: a branch with a pull request would otherwise run twice.
+#
+# In a private copy of this repository only the Linux jobs run on a push or a
+# pull request: private repositories pay for runner minutes, and macOS and
+# Windows minutes count ten and two times. A public repository runs all three
+# systems on every push, and a private one can run them once by hand ("Run
+# workflow" with "all systems" ticked).
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      all_systems:
+        description: Run macOS and Windows too
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((!github.event.repository.private || inputs.all_systems) && '["ubuntu-latest","macos-latest","windows-latest"]' || '["ubuntu-latest"]') }}
+        node: ['22', '24', '26']
+        include:
+          - { os: ubuntu-latest, node: '22.13.0' }
+          - { os: ubuntu-latest, node: '22.12.0' }
+    name: ${{ matrix.os }} node ${{ matrix.node }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: node --version
+      - run: npm ci
+      - run: npm test
+      - name: CLI runs on an empty home
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/empty-home"
+          node dist/cli.js list --json
+          node dist/cli.js doctor --strict
+        env:
+          HOME: ${{ runner.temp }}/empty-home
+          USERPROFILE: ${{ runner.temp }}/empty-home
+
+  package:
+    runs-on: ubuntu-latest
+    name: package contents and exports
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - run: npm pack --dry-run
+      - name: publint (exports, bin, files, types)
+        run: npx --yes publint@0.3.25 --strict
+      - name: are the types wrong (ESM-only package)
+        run: npx --yes @arethetypeswrong/cli@0.18.5 --pack . --profile esm-only
+      # What release.yml publishes: the package without its `prepare` script
+      # (see the comment there). Installed into an empty project it must load,
+      # run its CLI, and give npm nothing to warn about: an install-time
+      # script in a dependency makes npm 11 print an "install-scripts" warning
+      # and ask the user to approve it.
+      - name: the published tarball installs with no install-script warning
+        shell: bash
+        run: |
+          npm pkg delete scripts.prepare
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          npm init --yes > /dev/null
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/agent-session-trail-*.tgz 2>&1 | tee install.log
+          if grep -q "install-scripts" install.log; then
+            echo "npm flagged an install script in the published package"
+            exit 1
+          fi
+          if grep -q '"prepare"' node_modules/agent-session-trail/package.json; then
+            echo "the published package.json still has a prepare script"
+            exit 1
+          fi
+          node -e "import('agent-session-trail').then((m) => { if (typeof m.collectUsage !== 'function') process.exit(1); })"
+          HOME="$RUNNER_TEMP/consumer/empty-home" npx --no-install agent-session-trail list --json

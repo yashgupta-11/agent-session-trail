@@ -1,0 +1,20 @@
+{"sessionId":"aaaaaaaa-1111-4111-8111-111111111111","projectHash":"111b1182b4b056ca80f7335964bf62c7940d4990fccce4f5b91db3170297fb04","startTime":"2026-11-20T10:00:00.000Z","lastUpdated":"2026-11-20T10:00:00.000Z","kind":"main"}
+{"id":"u1","timestamp":"2026-11-20T10:00:05.000Z","type":"user","content":[{"text":"Add a health check endpoint."}]}
+{"$set":{"lastUpdated":"2026-11-20T10:00:05.000Z"}}
+{"id":"g1","timestamp":"2026-11-20T10:00:10.000Z","type":"gemini","content":"","toolCalls":[{"id":"call-read-1","name":"read_file","args":{"absolute_path":"/work/demo/server.ts"},"status":"executing","timestamp":"2026-11-20T10:00:11.000Z","displayName":"ReadFile","description":"Reads a file","renderOutputAsMarkdown":true}],"thoughts":[{"subject":"Planning","description":"Read the server file first.","timestamp":"2026-11-20T10:00:09.000Z"}],"tokens":null,"model":"gemini-3-pro"}
+{"id":"g1","timestamp":"2026-11-20T10:00:10.000Z","type":"gemini","content":"","toolCalls":[{"id":"call-read-1","name":"read_file","args":{"absolute_path":"/work/demo/server.ts"},"status":"executing","timestamp":"2026-11-20T10:00:11.000Z","displayName":"ReadFile","description":"Reads a file","renderOutputAsMarkdown":true}],"thoughts":[{"subject":"Planning","description":"Read the server file first.","timestamp":"2026-11-20T10:00:09.000Z"}],"tokens":{"input":12000,"output":150,"cached":8000,"thoughts":90,"tool":20,"total":12260},"model":"gemini-3-pro"}
+{"id":"u2","timestamp":"2026-11-20T10:00:12.000Z","type":"user","content":[{"functionResponse":{"id":"call-read-1","name":"read_file","response":{"output":"export const app = 1;"}}}]}
+{"$patch":{"id":"g1","toolCalls":[{"id":"call-read-1","result":[{"functionResponse":{"id":"call-read-1","name":"read_file","response":{"output":"export const app = 1;"}}}]}]}}
+{"id":"g2","timestamp":"2026-11-20T10:00:15.000Z","type":"gemini","content":[{"text":"Draft reply"}],"tokens":{"input":13000,"output":40,"cached":12000,"thoughts":0,"tool":0,"total":13040},"model":"gemini-3-pro"}
+{"$patch":{"updates":[{"id":"g2","content":[{"text":"Added GET /health returning ok."}]}]}}
+{"id":"i1","timestamp":"2026-11-20T10:00:20.000Z","type":"info","content":"Request cancelled."}
+{"id":"u3","timestamp":"2026-11-20T10:00:25.000Z","type":"user","content":[{"text":"Also add a readiness probe."}]}
+{"id":"g3","timestamp":"2026-11-20T10:00:30.000Z","type":"gemini","content":[{"text":"Thinking about readiness","thought":true},{"text":"Working on it."}],"tokens":{"input":14000,"output":30,"cached":13000,"thoughts":10,"tool":0,"total":14040},"model":"gemini-3-flash"}
+{"$rewindTo":"u3"}
+{"id":"u4","timestamp":"2026-11-20T10:00:35.000Z","type":"user","content":[{"text":"Add a readiness probe at /ready."}]}
+{"id":"g4","timestamp":"2026-11-20T10:00:40.000Z","type":"gemini","content":[{"text":"Added /ready."}],"tokens":{"input":15000,"output":20,"cached":14000,"total":15020},"model":"gemini-3-pro"}
+{"id":"w1","timestamp":"2026-11-20T10:00:41.000Z","type":"warning","content":"Context is 80% full."}
+{"$patch":{"removeIds":["i1"],"orderIds":["u4","w1","g4"]}}
+{"id":"e1","timestamp":"2026-11-20T10:00:45.000Z","type":"error","content":"Quota exceeded."}
+{"$set":{"summary":"Health and readiness endpoints","lastUpdated":"2026-11-20T10:00:45.000Z"}}
+{"$set":{"directories":["/work/demo","/work/shared"]}}

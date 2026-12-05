@@ -1,0 +1,9 @@
+{
+  "agentId": "explore01",
+  "agentType": "Explore",
+  "description": "Find routes",
+  "parentSessionId": "ffffffff-6666-4666-8666-666666666666",
+  "toolUseId": "call_agent_1",
+  "parentAgentId": null,
+  "createdAt": "2026-11-21T09:00:30.000Z"
+}

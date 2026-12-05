@@ -1,0 +1,21 @@
+[
+  {
+    "role": "user",
+    "ts": 1762300800200,
+    "content": [
+      {
+        "type": "text",
+        "text": "<task>\nDebug the failing route\n</task>"
+      },
+      {
+        "type": "text",
+        "text": "<environment_details>\n# Current Time\n2026-03-01\n\n# Current Mode\n<slug>debug</slug>\n<name>Debug</name>\n<model>claude-sonnet-4-5</model>\n</environment_details>"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "ts": 1762300800300,
+    "content": "Found it."
+  }
+]

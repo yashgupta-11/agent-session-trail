@@ -1,0 +1,6 @@
+{"timestamp":"2027-01-01T00:00:00.000Z","type":"session_meta","payload":{"id":"88888888-8888-4888-8888-888888888888","timestamp":"2027-01-01T00:00:00.000Z","cwd":"/work/demo","originator":"codex_exec","cli_version":"9.0.0","source":"exec","model_provider":"openai","quantum_mode":true}}
+{"timestamp":"2027-01-01T00:00:01.000Z","type":"brand_new_item","payload":{"x":1}}
+{"timestamp":"2027-01-01T00:00:02.000Z","type":"event_msg","payload":{"type":"telepathy_started"}}
+{"timestamp":"2027-01-01T00:00:03.000Z","type":"response_item","payload":{"type":"hologram_call","id":"h-1"}}
+{"timestamp":"2027-01-01T00:00:04.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"},{"type":"input_smell","smell":"rose"}],"brand_new_payload_field":1},"extra_top":1}
+{"timestamp":"2027-01-01T00:00:05.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_NONE","output":"orphan"}}

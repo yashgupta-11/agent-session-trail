@@ -1,0 +1,68 @@
+# Publishes a release to npm through trusted publishing (OIDC): no npm token
+# is stored anywhere. It stages the version (`npm stage publish`), so nothing
+# becomes public until a maintainer approves the staged version on npmjs.com
+# with two-factor authentication.
+#
+# How a release is made: raise "version" in package.json, add its section to
+# CHANGELOG.md, commit, then push a tag named v<version> (for example v0.1.0).
+#
+# It cannot fire by accident:
+# - it runs only for a pushed tag starting with "v";
+# - the job runs only in the public repository yashgupta-11/agent-session-trail, so
+#   a copy of this file anywhere else (a fork, a private working copy) does
+#   nothing;
+# - the tag must equal the package.json version, and the tests run again;
+# - npm accepts the upload only after this workflow file is registered as the
+#   package's trusted publisher on npmjs.com.
+#
+# Only this job gets `id-token: write`, the permission that lets it ask GitHub
+# for the OIDC token npm checks. No cache is used, as npm's own example does,
+# so nothing restored from another run can reach the published files.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'yashgupta-11/agent-session-trail'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      # Trusted publishing needs npm 11.5.1 or later and staged publishing 11.15.0.
+      - run: npm install --global npm@11.21.3
+      - name: Tag equals the package version
+        run: |
+          version="v$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      # The `prepare` script builds dist/ for people who work in the repository
+      # or install it from git. The published package already holds dist/ and
+      # must not carry the script: npm 11 warns about every dependency whose
+      # package.json has an install-time script ("install scripts not yet
+      # covered by allowScripts"), and would ask each user to approve a script
+      # that has nothing left to do. It is removed from the packed
+      # package.json only; the repository keeps it. test.yml installs a
+      # tarball packed this way and fails if npm prints that warning.
+      - run: npm pkg delete scripts.prepare
+      - run: npm pack --dry-run
+      - run: npm stage publish --access public

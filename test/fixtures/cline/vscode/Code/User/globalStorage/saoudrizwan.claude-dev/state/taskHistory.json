@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1733000000000",
+    "ulid": "01JDEMO0000000000000000000",
+    "ts": 1733000031000,
+    "task": "Add a health check endpoint",
+    "tokensIn": 7050,
+    "tokensOut": 315,
+    "cacheWrites": 200,
+    "cacheReads": 4100,
+    "totalCost": 0.01,
+    "size": 4096,
+    "cwdOnTaskInitialization": "/work/demo",
+    "conversationHistoryDeletedRange": [
+      2,
+      5
+    ],
+    "isFavorited": false,
+    "modelId": "gpt-demo"
+  },
+  {
+    "id": "1733000099999",
+    "ts": 1733000099999,
+    "task": "A task whose folder was deleted",
+    "tokensIn": 1,
+    "tokensOut": 1,
+    "totalCost": 0
+  }
+]

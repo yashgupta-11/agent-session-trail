@@ -1,0 +1,14 @@
+[
+  {
+    "ts": 1764547200000,
+    "type": "ask",
+    "ask": "time_travel_prompt",
+    "text": "?"
+  },
+  {
+    "ts": 1764547200100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\": \"openai\", \"tokensIn\": 10, \"creditsUsed\": 3}"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "ts": 1754006400000,
+    "type": "say",
+    "say": "text",
+    "text": "Rename the config loader"
+  },
+  {
+    "ts": 1754006400100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"anthropic\",\"tokensIn\":5000,\"tokensOut\":100,\"cacheWrites\":1000,\"cacheReads\":2000,\"cost\":0.01}"
+  },
+  {
+    "ts": 1754006400400,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"openai\",\"tokensIn\":9000,\"tokensOut\":80,\"cacheWrites\":0,\"cacheReads\":6000,\"cost\":0.004}"
+  },
+  {
+    "ts": 1754006400700,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"tokensIn\":700,\"tokensOut\":10,\"cacheWrites\":0,\"cacheReads\":200,\"cost\":0.002}"
+  },
+  {
+    "ts": 1754006400900,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"request\":\"[TASK RESUMPTION]\"}"
+  },
+  {
+    "ts": 1754006400950,
+    "type": "say",
+    "say": "api_req_finished",
+    "text": "{\"tokensIn\":50,\"tokensOut\":5,\"cacheWrites\":0,\"cacheReads\":0,\"cost\":0.0001}"
+  },
+  {
+    "ts": 1754006400990,
+    "type": "ask",
+    "ask": "api_req_failed",
+    "text": "429 rate limited"
+  }
+]

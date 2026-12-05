@@ -1,0 +1,2 @@
+{"timestamp":"2025-07-01T10:00:00.000Z","type":"session_meta","payload":{"id":"77777777-7777-4777-8777-777777777777","timestamp":"2025-07-01T10:00:00.000Z","instructions":null,"cwd":"/work/old","originator":"codex_cli_rs","cli_version":"0.10.0"}}
+{"timestamp":"2025-07-01T10:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Hello."}]}}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updated_at": "2026-07-01T10:04:00.000Z",
+  "source_message_count": 5,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Context summary:\n\nAdded a /health route."
+        }
+      ],
+      "metadata": {
+        "kind": "compaction_summary",
+        "summary": "Added a /health route."
+      }
+    },
+    {
+      "id": "msg_a2",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Added a /health route."
+        }
+      ]
+    }
+  ]
+}

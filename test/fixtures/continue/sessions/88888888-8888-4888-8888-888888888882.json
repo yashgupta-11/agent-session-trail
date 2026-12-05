@@ -1,0 +1,153 @@
+{
+  "sessionId": "88888888-8888-4888-8888-888888888882",
+  "title": "Add a health check",
+  "workspaceDirectory": "file:///work/demo",
+  "history": [
+    {
+      "message": {
+        "role": "system",
+        "content": "You are a coding agent working in /work/demo.",
+        "id": "m0"
+      },
+      "contextItems": []
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Add a health check route."
+          },
+          {
+            "type": "imageUrl",
+            "imageUrl": {
+              "url": "data:image/png;base64,iVBORw0KGgo="
+            }
+          }
+        ],
+        "id": "m1"
+      },
+      "contextItems": [
+        {
+          "content": "export const app = express();",
+          "name": "server.ts",
+          "description": "src/server.ts",
+          "id": {
+            "providerTitle": "file",
+            "itemId": "ctx1"
+          },
+          "uri": {
+            "type": "file",
+            "value": "file:///work/demo/src/server.ts"
+          }
+        }
+      ]
+    },
+    {
+      "message": {
+        "role": "thinking",
+        "content": "The route belongs in server.ts.",
+        "signature": "sig-demo",
+        "id": "m2"
+      },
+      "contextItems": []
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "toolCalls": [
+          {
+            "id": "call_READ1",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"filepath\":\"src/server.ts\"}"
+            }
+          }
+        ],
+        "id": "m3"
+      },
+      "contextItems": [],
+      "toolCallStates": [
+        {
+          "toolCallId": "call_READ1",
+          "toolCall": {
+            "id": "call_READ1",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"filepath\":\"src/server.ts\"}"
+            }
+          },
+          "status": "done",
+          "parsedArgs": {
+            "filepath": "src/server.ts"
+          },
+          "output": [
+            {
+              "content": "export const app = express();",
+              "name": "server.ts",
+              "description": "src/server.ts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message": {
+        "role": "tool",
+        "content": "export const app = express();",
+        "toolCallId": "call_READ1",
+        "id": "m4"
+      },
+      "contextItems": []
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Added GET /health returning 200.",
+        "id": "m5"
+      },
+      "contextItems": [],
+      "reasoning": {
+        "active": false,
+        "text": "A plain route is enough.",
+        "startAt": 1795000000000,
+        "endAt": 1795000002000
+      },
+      "promptLogs": [
+        {
+          "modelTitle": "Claude Sonnet",
+          "modelProvider": "anthropic",
+          "prompt": "<system>demo prompt</system>",
+          "completion": "Added GET /health returning 200."
+        }
+      ],
+      "conversationSummary": "Summary: added a health route to server.ts."
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": "Thanks.",
+        "id": "m6"
+      },
+      "contextItems": []
+    }
+  ],
+  "mode": "agent",
+  "chatModelTitle": "Claude Sonnet",
+  "usage": {
+    "totalCost": 0.0123,
+    "promptTokens": 1200,
+    "completionTokens": 300,
+    "promptTokensDetails": {
+      "cachedTokens": 5000,
+      "cacheWriteTokens": 800
+    },
+    "completionTokensDetails": {
+      "reasoningTokens": 40
+    }
+  }
+}

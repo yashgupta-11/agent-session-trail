@@ -1,0 +1,63 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "type": "text",
+        "text": "<task>\nAdd a health check endpoint\n</task>"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Added a test for /health."
+      }
+    ],
+    "modelInfo": {
+      "id": "gpt-demo",
+      "provider": "unknown"
+    },
+    "metrics": {
+      "inputTokens": 11350,
+      "outputTokens": 315,
+      "cacheReadTokens": 4100,
+      "cacheWriteTokens": 200,
+      "cost": 0.01
+    }
+  },
+  {
+    "role": "user",
+    "content": "Warning: this is a legacy conversation, which means tool names may have changed. Please use the most up-to-date tools you are aware of."
+  },
+  {
+    "id": "msg_m1",
+    "role": "user",
+    "ts": 1782950000000,
+    "content": "<user_input mode=\"act\">Now add a readiness route</user_input>"
+  },
+  {
+    "id": "msg_m2",
+    "role": "assistant",
+    "ts": 1782950004000,
+    "modelInfo": {
+      "id": "claude-sonnet-4-5",
+      "provider": "cline"
+    },
+    "metrics": {
+      "inputTokens": 8000,
+      "outputTokens": 90,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 7000,
+      "cost": 0.03
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Added /ready."
+      }
+    ]
+  }
+]

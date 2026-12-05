@@ -1,0 +1,33 @@
+[
+  {
+    "role": "user",
+    "ts": 1772323200050,
+    "content": [
+      {
+        "type": "text",
+        "text": "hi"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "ts": 1772323200150,
+    "priority": "high",
+    "content": [
+      {
+        "type": "hologram",
+        "data": "x"
+      },
+      {
+        "type": "reasoning",
+        "text": "r",
+        "tone": "dry"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "ts": 1772323200160,
+    "content": "?"
+  }
+]

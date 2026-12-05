@@ -1,0 +1,2 @@
+{"role":"user","message":{"content":[{"type":"text","text":"List the route files"}]}}
+{"role":"assistant","message":{"content":[{"type":"text","text":"routes/health.ts"}]}}

@@ -1,0 +1,33 @@
+[
+  {
+    "ts": 1772323200000,
+    "type": "say",
+    "say": "text",
+    "text": "drift",
+    "sentiment": "calm"
+  },
+  {
+    "ts": 1772323200100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\": \"anthropic\", \"tokensIn\": \"12000\", \"tokensOut\": 10, \"latencyMs\": 900}"
+  },
+  {
+    "ts": 1772323200200,
+    "type": "say",
+    "say": "quantum_leap",
+    "text": "?"
+  },
+  {
+    "ts": 1772323200300,
+    "type": "say",
+    "say": "condense_context",
+    "contextCondense": {
+      "cost": 0.1,
+      "prevContextTokens": 10,
+      "newContextTokens": 5,
+      "summary": "s",
+      "ratio": 2
+    }
+  }
+]

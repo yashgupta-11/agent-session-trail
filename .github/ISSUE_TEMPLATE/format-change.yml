@@ -1,0 +1,40 @@
+name: Format change
+description: doctor reports record types or fields it does not know.
+labels: [format-change]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and agent version
+      placeholder: Codex 0.175.0
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: agent-session-trail version
+      description: Output of `npx agent-session-trail --version`.
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: doctor output
+      description: Output of `npx agent-session-trail doctor --redact`. It lists record types and field names only, with paths replaced. Do not attach session files.
+      render: text
+    validations:
+      required: true

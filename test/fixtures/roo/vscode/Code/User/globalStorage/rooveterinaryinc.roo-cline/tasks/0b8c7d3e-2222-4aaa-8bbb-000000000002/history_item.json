@@ -1,0 +1,17 @@
+{
+  "id": "0b8c7d3e-2222-4aaa-8bbb-000000000002",
+  "rootTaskId": "0b8c7d3e-1111-4aaa-8bbb-000000000001",
+  "parentTaskId": "0b8c7d3e-1111-4aaa-8bbb-000000000001",
+  "number": 2,
+  "ts": 1772323202400,
+  "task": "Add tests for /health",
+  "tokensIn": 5530,
+  "tokensOut": 60,
+  "cacheWrites": 0,
+  "cacheReads": 5000,
+  "totalCost": 0.0015,
+  "size": 2048,
+  "workspace": "/work/demo",
+  "mode": "code",
+  "status": "completed"
+}

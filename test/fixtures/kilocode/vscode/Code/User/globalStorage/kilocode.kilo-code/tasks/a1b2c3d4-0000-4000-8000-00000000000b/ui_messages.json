@@ -1,0 +1,14 @@
+[
+  {
+    "ts": 1762300800000,
+    "type": "say",
+    "say": "text",
+    "text": "Debug the failing route"
+  },
+  {
+    "ts": 1762300800100,
+    "type": "say",
+    "say": "api_req_started",
+    "text": "{\"apiProtocol\":\"anthropic\",\"tokensIn\":1500,\"tokensOut\":30,\"cacheWrites\":0,\"cacheReads\":1000,\"cost\":0.002}"
+  }
+]

@@ -188,6 +188,21 @@ test('lines with record numbers are cut by number: a stale byte offset does not 
   assert.deepEqual(historyProblems(events), [`referenced history not read: rollout ${id(23)} is missing record 2, before the reference point 4`]);
 });
 
+test('a line the parser never sees (invalid JSON) still comes after the inherited history', async () => {
+  const h = home();
+  const day = join(h, 'sessions/2026/12/02');
+  write(day, `rollout-2026-12-02T09-00-00-${id(41)}.jsonl`, [meta(id(41), 0), said('one', 1)]);
+  const fork = write(day, `rollout-2026-12-02T09-10-00-${id(42)}.jsonl`, [meta(id(42), 2, { thread_id: id(41), end_ordinal_exclusive: 2, end_byte_offset: 10 })]);
+  writeFileSync(fork, '{not json\n' + JSON.stringify(said('fork', 3)) + '\n', { flag: 'a' });
+  const { events } = await collect(fork);
+  assert.deepEqual(events.map((e) => [e.kind, e.inheritedFrom ? 'inherited' : 'own']), [
+    ['session_info', 'own'],
+    ['message', 'inherited'],
+    ['unknown', 'own'],
+    ['message', 'own'],
+  ]);
+});
+
 test('a chain that loops back is reported once, not followed for ever', async () => {
   const h = home();
   const day = join(h, 'sessions/2026/12/02');

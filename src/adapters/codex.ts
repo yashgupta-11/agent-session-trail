@@ -243,8 +243,10 @@ async function* readRollout(ref: SessionRef, ctx: ReadContext): AsyncGenerator<S
     return inheritedHistory(ref, parser.historyBase, parser.historyBaseLine, ctx);
   };
   for await (const e of readJsonl(ref, ctx, parser)) {
-    // The first event of a line after the one holding history_base.
-    if (pending && parser.historyBase !== undefined && parser.recordCount > parser.historyBaseRecord) yield* inherit();
+    // The first event of a line after the one holding history_base, by line
+    // number: a line readJsonl turns into an unknown event itself (invalid
+    // JSON, over-long) never reaches the parser.
+    if (pending && parser.historyBase !== undefined && e.line > parser.historyBaseLine) yield* inherit();
     yield e;
   }
   if (pending && parser.historyBase !== undefined) yield* inherit();

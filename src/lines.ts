@@ -1,4 +1,5 @@
 import { createReadStream } from 'node:fs';
+import { defined } from './util.js';
 
 /** One line of a JSONL file, or a note that it could not be read in full. */
 export type LineItem =
@@ -24,8 +25,10 @@ export const DEFAULT_MAX_LINE_BYTES = 256 * 1024 * 1024;
  * (JSON text never contains a raw newline, and readline's extra split on a
  * lone "\r" or U+2028 would corrupt records). A trailing "\r" is removed.
  * Never throws: an I/O error ends the stream with a `readError` item.
+ * `byteLimit` reads only the first that many bytes of the file (a Codex
+ * fork's reference into its parent's rollout, adapters/codex-history.ts).
  */
-export async function* readLines(file: string, options: LineOptions = {}): AsyncGenerator<LineItem> {
+export async function* readLines(file: string, options: LineOptions = {}, byteLimit?: number): AsyncGenerator<LineItem> {
   const max = options.maxLineBytes ?? DEFAULT_MAX_LINE_BYTES;
   let parts: Buffer[] = [];
   let size = 0;
@@ -45,7 +48,9 @@ export async function* readLines(file: string, options: LineOptions = {}): Async
     return { line, text: buf.toString('utf8') };
   };
   try {
-    const stream = createReadStream(file, { highWaterMark: options.highWaterMark ?? 1024 * 1024 });
+    if (byteLimit !== undefined && byteLimit <= 0) return;
+    // `end` is inclusive.
+    const stream = createReadStream(file, defined({ highWaterMark: options.highWaterMark ?? 1024 * 1024, end: byteLimit === undefined ? undefined : byteLimit - 1 }));
     for await (const chunk of stream as AsyncIterable<Buffer>) {
       let start = 0;
       while (start < chunk.length) {

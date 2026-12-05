@@ -457,6 +457,8 @@ function printDoctor(r: DoctorReport): void {
     ...(r.storesNeedingSqlite ? [`${plural(r.storesNeedingSqlite, 'SQLite store')} not checked`] : []),
     ...(r.compressedNotRead ? [`${plural(r.compressedNotRead, 'compressed file')} not read`] : []),
   ];
+  const historyNotRead = r.agents.reduce((sum, a) => sum + (a.historyNotRead ?? 0), 0);
+  if (historyNotRead) notRead.push(`${plural(historyNotRead, 'session')} read without the earlier history ${historyNotRead === 1 ? 'it references' : 'they reference'}`);
   if (!r.clean) out('Drift found: see unknown types and fields above.');
   else if (notRead.length) out(`Clean in what was read; ${notRead.join(', ')} (see the notes above).`);
   else out('Clean: every record and field recognised.');

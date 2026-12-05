@@ -162,6 +162,13 @@
  * because people type prompts that start with one ("<button> overlaps the
  * footer"). A new wrapper tag reads as typed until it is added.
  *
+ * References instead of copies. A fork or a reverted thread can instead be
+ * written as a rollout whose session_meta carries `history_base`, a pointer
+ * into an earlier rollout, and which holds no copied record. Such a file's
+ * lines are all its own (no origin switch, no copy burst), and the history
+ * it points to is read from the other file and put after its session_meta,
+ * marked `inheritedFrom` (`readRollout`; the rules are in codex-history.ts).
+ *
  * Inference: the meaning of `subagent_history_start_ordinal` is unverified,
  * so records before it are not treated as copies of the parent's usage.
  */
@@ -182,13 +189,15 @@ import {
 import { COMPRESSED_NOT_READ, codexClaims, codexRefFor, codexSniff, findCodex, isCompressedRollout } from './codex-find.js';
 import { fileFingerprint } from '../fsutil.js';
 import { readJsonl } from './jsonl.js';
-import type { Adapter, RecordParser, RecordResult } from './types.js';
+import { HISTORY_NOT_READ, resolveHistory, type HistorySegment } from './codex-history.js';
+import { readLines, type LineOptions } from '../lines.js';
+import type { Adapter, ReadContext, RecordParser, RecordResult } from './types.js';
 
 export const codex: Adapter = {
   agent: 'codex',
   find: findCodex,
   refFor: codexRefFor,
-  read: (ref, ctx) => (isCompressedRollout(ref.file) ? compressedRollout(ref, ctx) : readJsonl(ref, ctx, new CodexParser(ref))),
+  read: (ref, ctx) => (isCompressedRollout(ref.file) ? compressedRollout(ref, ctx) : readRollout(ref, ctx)),
   fingerprint: fileFingerprint,
   claims: codexClaims,
   sniff: codexSniff,
@@ -208,6 +217,99 @@ type Base = { line: number; timestamp?: string; recordId?: string };
 async function* compressedRollout(ref: SessionRef, ctx: Parameters<Adapter['read']>[1]): AsyncGenerator<SessionEvent> {
   ctx.report({ type: '<compressed>', status: 'invalid', unknownFields: [] });
   yield { kind: 'unknown', line: 1, reason: 'read_error', detail: `${COMPRESSED_NOT_READ}: ${ref.file.split(/[\\/]/).pop()} is zstd-compressed and this version does not decompress rollouts` };
+}
+
+/**
+ * A rollout, with the history it holds by reference (`history_base`,
+ * codex-history.ts) read in from the referenced rollouts. The inherited
+ * events come right after the rollout's own session metadata and before its
+ * next line, oldest rollout first, each marked `inheritedFrom`.
+ *
+ * Inherited records give no usage events: their calls are in the
+ * referenced files, which count them when they are read (a reference fork
+ * copies no calls, so the fork's own file never held them), and this
+ * rollout's usage cache is keyed on its own file only. Inherited records
+ * are not reported to `ctx.report` either: they are checked for drift when
+ * their own file is read. When the referenced history cannot be read whole,
+ * the rollout yields one `read_error` unknown event saying why
+ * (`HISTORY_NOT_READ`), on the line of its session metadata, and its own
+ * lines only.
+ */
+async function* readRollout(ref: SessionRef, ctx: ReadContext): AsyncGenerator<SessionEvent> {
+  const parser = new CodexParser(ref);
+  let pending = true;
+  const inherit = (): AsyncGenerator<SessionEvent> => {
+    pending = false;
+    return inheritedHistory(ref, parser.historyBase, parser.historyBaseLine, ctx);
+  };
+  for await (const e of readJsonl(ref, ctx, parser)) {
+    // The first event of a line after the one holding history_base.
+    if (pending && parser.historyBase !== undefined && parser.recordCount > parser.historyBaseRecord) yield* inherit();
+    yield e;
+  }
+  if (pending && parser.historyBase !== undefined) yield* inherit();
+}
+
+async function* inheritedHistory(ref: SessionRef, base: unknown, baseLine: number, ctx: ReadContext): AsyncGenerator<SessionEvent> {
+  const options: LineOptions = {};
+  if (ctx.maxLineBytes !== undefined) options.maxLineBytes = ctx.maxLineBytes;
+  if (ctx.highWaterMark !== undefined) options.highWaterMark = ctx.highWaterMark;
+  const resolved = await resolveHistory(ref.file, base, options);
+  if ('problem' in resolved) {
+    yield { kind: 'unknown', line: baseLine, reason: 'read_error', detail: `${HISTORY_NOT_READ}: ${resolved.problem}` };
+    return;
+  }
+  for (const segment of resolved.segments) yield* segmentEvents(segment, options);
+}
+
+/**
+ * The events of one referenced rollout up to its cut: its own session
+ * metadata is read (the parser needs it) but gives nothing, every other
+ * line gives what the parser makes of it, marked as inherited, except usage.
+ * Lines the cut leaves out, lines without a record number in a numbered
+ * file, repeated record numbers and lines that are not JSON objects are
+ * skipped, as Codex skips them; the file's own read reports them.
+ */
+async function* segmentEvents(segment: HistorySegment, options: LineOptions): AsyncGenerator<SessionEvent> {
+  const sref: SessionRef = { agent: 'codex', id: segment.sessionId, file: segment.file, size: 0, modifiedAt: new Date(0).toISOString() };
+  const parser = new CodexParser(sref);
+  const inheritedFrom = { sessionId: segment.sessionId, file: segment.file };
+  const keep = (events: SessionEvent[]): SessionEvent[] =>
+    events.filter((e) => e.kind !== 'usage').map((e) => ({ ...e, inheritedFrom }));
+  let header = true;
+  let next: number | undefined;
+  for await (const item of readLines(segment.file, options, segment.endByte)) {
+    if (!('text' in item) || !item.text.trim()) continue;
+    let rec: unknown;
+    try {
+      rec = JSON.parse(item.text);
+    } catch {
+      continue;
+    }
+    if (!isObj(rec)) continue;
+    if (segment.endOrdinal !== undefined) {
+      const ordinal = num(rec.ordinal);
+      if (ordinal === undefined || (next !== undefined && ordinal < next)) continue;
+      if (ordinal >= segment.endOrdinal) break;
+      next = ordinal + 1;
+    }
+    let events: SessionEvent[];
+    try {
+      events = parser.record(rec, item.line).events;
+    } catch {
+      continue;
+    }
+    if (header) {
+      header = false;
+      continue;
+    }
+    yield* keep(events);
+  }
+  try {
+    yield* keep(parser.end());
+  } catch {
+    // The rollout's own read reports a parser failure.
+  }
 }
 
 /**
@@ -293,9 +395,18 @@ class CodexParser implements RecordParser {
   private firstOwnTurnId: string | undefined;
   private toolNames = new Map<string, string>();
   private records = 0;
+  /** The `history_base` of this file's own session_meta, when it has one (codex-history.ts), the count of records read up to it, and its line. */
+  historyBase: unknown;
+  historyBaseRecord = 0;
+  historyBaseLine = 1;
   private syntheticIds = 0;
 
   constructor(private readonly ref: SessionRef) {}
+
+  /** Records parsed so far. */
+  get recordCount(): number {
+    return this.records;
+  }
 
   record(rec: Obj, line: number): RecordResult {
     // Copied calls of a turn wait for the line that closes it (see `held`).
@@ -455,7 +566,16 @@ class CodexParser implements RecordParser {
     // thread_settings_applied, its lines are keyed as the source's; a copied
     // session_meta still names its own origin.
     const copiedFrom = str(p.forked_from_id) ?? parent;
-    if (copiedFrom && copiedFrom !== id) this.origin = this.source = copiedFrom;
+    // A rollout that holds its history by reference (`history_base`) holds
+    // no copies: every line in it is its own session's, keyed and dated as
+    // such. The referenced history is read from its own file (`readRollout`).
+    const historyBase = p.history_base;
+    if (historyBase !== undefined && historyBase !== null) {
+      this.historyBase = historyBase;
+      this.historyBaseRecord = this.records;
+      this.historyBaseLine = base.line;
+      if (copiedFrom && copiedFrom !== id) this.source = copiedFrom;
+    } else if (copiedFrom && copiedFrom !== id) this.origin = this.source = copiedFrom;
     // When this session came to be, for `ownTurn`: the time its metadata
     // carries. The first line's stamp will not do: a file is first written
     // at its first flush, which can be well after the session was created

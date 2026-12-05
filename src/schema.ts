@@ -89,6 +89,15 @@ export interface EventBase {
   recordId?: string;
   /** True for records on a side branch (Claude Code `isSidechain`). */
   sidechain?: boolean;
+  /**
+   * Set on records a session holds by reference instead of in its own file
+   * (a Codex fork or reverted thread written with `history_base`): the
+   * session and file they were read from. `line` then counts lines of that
+   * file. They come before the session's own records, and `Session` leaves
+   * them out of `startedAt` and `endedAt`. Such records give no usage
+   * events: the file they live in counts those calls.
+   */
+  inheritedFrom?: { sessionId: string; file: string };
 }
 
 /**

@@ -3,6 +3,7 @@ import { readEvents, type ReadOptions } from './read.js';
 import { SCHEMA_VERSION, type AgentId, type RecordReport, type SessionEvent, type SessionRef, type UsageEvent } from './schema.js';
 import { CallIndex } from './stats.js';
 import { COMPRESSED_NOT_READ } from './adapters/codex-find.js';
+import { HISTORY_NOT_READ } from './adapters/codex-history.js';
 import { SQLITE_MISSING } from './sqlite.js';
 import { defined, plural } from './util.js';
 
@@ -49,6 +50,14 @@ export interface AgentReport {
   storesNeedingSqlite?: number;
   /** Compressed files this version does not read (Codex `.jsonl.zst` rollouts). Not drift; set when above 0. */
   compressedNotRead?: number;
+  /**
+   * Sessions that hold their earlier history by reference (Codex
+   * `history_base`) where the referenced file could not be read whole: it
+   * is missing, compressed, or shorter than the reference. They are read
+   * with their own records only. Not drift; a note names the first reasons.
+   * Set when above 0.
+   */
+  historyNotRead?: number;
   /**
    * Model calls whose `dedupeKey` was already seen in an earlier session of
    * this agent: copies made by resumed or forked sessions. Stats counts each
@@ -126,6 +135,8 @@ export class DoctorAggregator {
   private fileCopies = 0;
   private fileNoSqlite = false;
   private fileCompressed = false;
+  /** The first reasons a referenced history could not be read (only Codex has such references). */
+  private historyReasons: string[] = [];
 
   private agent(agent: AgentId) {
     let a = this.agents.get(agent);
@@ -189,6 +200,9 @@ export class DoctorAggregator {
       this.fileNoSqlite = true;
     } else if (e.kind === 'unknown' && e.reason === 'read_error' && e.detail?.startsWith(COMPRESSED_NOT_READ)) {
       this.fileCompressed = true;
+    } else if (e.kind === 'unknown' && e.reason === 'read_error' && e.detail?.startsWith(HISTORY_NOT_READ)) {
+      a.historyNotRead = (a.historyNotRead ?? 0) + 1;
+      if (this.historyReasons.length < 3) this.historyReasons.push(e.detail.slice(HISTORY_NOT_READ.length + 2));
     } else if (e.kind === 'unknown' && (e.reason === 'invalid_json' || e.reason === 'line_too_long' || e.reason === 'read_error' || e.reason === 'not_an_object')) {
       if (a.invalidLines.length < MAX_INVALID_EXAMPLES) a.invalidLines.push(defined({ file: this.ref!.file, line: e.line, reason: e.reason, detail: e.reason === 'read_error' ? e.detail : undefined }));
     }
@@ -264,6 +278,10 @@ export class DoctorAggregator {
       if (report.compressedNotRead) {
         compressedNotRead += report.compressedNotRead;
         report.notes.push(`${plural(report.compressedNotRead, 'compressed rollout')} (.jsonl.zst) not read: this version does not decompress them`);
+      }
+      if (report.historyNotRead) {
+        const more = report.historyNotRead > this.historyReasons.length ? '; ...' : '';
+        report.notes.push(`${plural(report.historyNotRead, 'session')} ${report.historyNotRead === 1 ? 'references' : 'reference'} earlier history that could not be read and ${report.historyNotRead === 1 ? 'is' : 'are'} read without it: ${this.historyReasons.join('; ')}${more}`);
       }
       agents.push(report);
     }

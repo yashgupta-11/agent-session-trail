@@ -74,7 +74,8 @@ export class SessionBuilder {
     s.counts.events++;
     // A call copied from another session carries that session's time (see
     // `UsageEvent.copied`): it must not stretch this session's own range.
-    if (e.timestamp && !(e.kind === 'usage' && e.copied)) {
+    // So does a record read from the session a fork references.
+    if (e.timestamp && !(e.kind === 'usage' && e.copied) && !e.inheritedFrom) {
       // Timestamps are compared as instants, not as strings: agents write
       // different offsets ("Z", "+00:00", or a local offset such as
       // "+05:30"), and string order is wrong across them. Two values that do

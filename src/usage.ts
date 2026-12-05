@@ -35,6 +35,7 @@ import { mtimeSettled, type Fingerprint } from './fsutil.js';
 import type { FindOptions } from './options.js';
 import { PRICE_SOURCE, type PriceSource } from './pricing.js';
 import { readEvents } from './read.js';
+import { HISTORY_NOT_READ } from './adapters/codex-history.js';
 import type { SessionRef, UsageEvent } from './schema.js';
 import { SQLITE_MISSING } from './sqlite.js';
 import { UsageAggregator, type UsageOptions, type UsageRow } from './stats.js';
@@ -123,6 +124,9 @@ export async function readUsageChecked(ref: SessionRef): Promise<{ list: Compact
   for await (const e of readEvents(ref)) {
     if (e.kind === 'usage') list.push(compactUsage(e));
     else if (e.kind === 'unknown' && e.reason === 'read_error') {
+      // A Codex rollout whose referenced history could not be read lost no
+      // usage: inherited records give none (codex.ts, readRollout).
+      if (e.detail?.startsWith(HISTORY_NOT_READ)) continue;
       if (e.detail?.startsWith(SQLITE_MISSING)) failure = 'sqlite';
       else failure ??= 'error';
     }

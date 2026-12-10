@@ -38,6 +38,7 @@ import { readEvents } from './read.js';
 import { HISTORY_NOT_READ } from './adapters/codex-history.js';
 import type { SessionRef, UsageEvent } from './schema.js';
 import { SQLITE_MISSING } from './sqlite.js';
+import { COMPRESSED_NOT_READ } from './adapters/codex-find.js';
 import { UsageAggregator, type UsageOptions, type UsageRow } from './stats.js';
 
 /**
@@ -106,14 +107,14 @@ export async function readUsage(ref: SessionRef): Promise<CompactUsage[]> {
   return (await readUsageChecked(ref)).list;
 }
 
-/** Why a session's usage is missing or partial: no node:sqlite in this Node, or any other read error. */
-export type ReadFailure = 'sqlite' | 'error';
+/** Why a session's usage is missing or partial: no node:sqlite in this Node, no zstd decoder in this Node (a compressed Codex rollout), or any other read error. */
+export type ReadFailure = 'sqlite' | 'zstd' | 'error';
 
 /**
  * Usage events plus whether reading hit a read error (a permission error,
  * an offline cloud placeholder, EIO, a locked or corrupt database, a SQLite
- * store on a Node without node:sqlite, a compressed file this version does
- * not read). Such a result must not be cached: the file's size and mtime
+ * store on a Node without node:sqlite, a compressed file on a Node without
+ * zstd). Such a result must not be cached: the file's size and mtime
  * stay the same once the cause clears, so a cached partial result would
  * stand until the file is next written. It is also counted in
  * `UsageReport.unreadable`, so totals never leave a session out silently.
@@ -128,6 +129,7 @@ export async function readUsageChecked(ref: SessionRef): Promise<{ list: Compact
       // usage: inherited records give none (codex.ts, readRollout).
       if (e.detail?.startsWith(HISTORY_NOT_READ)) continue;
       if (e.detail?.startsWith(SQLITE_MISSING)) failure = 'sqlite';
+      else if (e.detail?.startsWith(COMPRESSED_NOT_READ)) failure = 'zstd';
       else failure ??= 'error';
     }
   }
@@ -160,7 +162,7 @@ export interface UsageReport {
   /**
    * Sessions whose read hit an error, so their usage is missing from `rows`
    * or only partly in it: a locked or corrupt database, a file that could
-   * not be read, a compressed file this version does not read, or a SQLite
+   * not be read, a compressed file on a Node without zstd, or a SQLite
    * store on a Node without node:sqlite. A session with no read error is
    * never counted here, whether it came from the cache or was read now.
    */
@@ -174,6 +176,8 @@ export interface UsageReport {
   unreadableStores: number;
   /** The part of `unreadable` that needs node:sqlite (Node 22.13 or later) to be read. */
   unreadableNeedingSqlite: number;
+  /** The part of `unreadable` that is a compressed Codex rollout (`.jsonl.zst`) and needs zstd (Node 22.15 or later, 23.8 or later on Node 23) to be read. */
+  unreadableNeedingZstd: number;
   /** Model calls with no usable timestamp or no single day (a copied call known only between two days), left out of `rows` because `since` or `until` was given (0 without a window: they are then in rows dated "unknown"). */
   undatedOutsideWindow: number;
 }
@@ -204,6 +208,7 @@ export async function collectUsage(options: CollectUsageOptions = {}): Promise<U
     unreadable: failures.length,
     unreadableStores: stores,
     unreadableNeedingSqlite: failures.filter((f) => f === 'sqlite').length,
+    unreadableNeedingZstd: failures.filter((f) => f === 'zstd').length,
     undatedOutsideWindow: agg.undatedOutsideWindow,
   };
 }

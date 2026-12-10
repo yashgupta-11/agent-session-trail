@@ -48,7 +48,7 @@ export interface AgentReport {
    * a note says so. Set when above 0.
    */
   storesNeedingSqlite?: number;
-  /** Compressed files this version does not read (Codex `.jsonl.zst` rollouts). Not drift; set when above 0. */
+  /** Compressed files not read because this Node has no zstd decoder (Codex `.jsonl.zst` rollouts; Node before 22.15). Not drift; set when above 0. */
   compressedNotRead?: number;
   /**
    * Sessions that hold their earlier history by reference (Codex
@@ -277,7 +277,7 @@ export class DoctorAggregator {
       }
       if (report.compressedNotRead) {
         compressedNotRead += report.compressedNotRead;
-        report.notes.push(`${plural(report.compressedNotRead, 'compressed rollout')} (.jsonl.zst) not read: this version does not decompress them`);
+        report.notes.push(`${plural(report.compressedNotRead, 'compressed rollout')} (.jsonl.zst) not read: reading them needs zstd, Node 22.15 or later (23.8 or later on Node 23); this is Node ${process.versions.node}`);
       }
       if (report.historyNotRead) {
         const more = report.historyNotRead > this.historyReasons.length ? '; ...' : '';

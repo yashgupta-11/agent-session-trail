@@ -172,6 +172,26 @@ export const PRICE_OVERRIDES: readonly PriceOverride[] = [
   },
 ];
 
+/**
+ * The models Kimi Code's `/login` sets up on its managed provider
+ * (`managed:kimi-code`, https://api.kimi.com/coding/v1). Kimi Code records
+ * either the model id or the config alias `kimi-code/<id>` (see
+ * kimi-code.ts), so both spellings are listed.
+ */
+function kimiCodePlan(): Record<string, UnpricedModel> {
+  const out: Record<string, UnpricedModel> = {};
+  for (const id of ['kimi-for-coding', 'kimi-for-coding-highspeed', 'k3']) {
+    const entry: UnpricedModel = {
+      reason: 'a Kimi Code sign-in model (the managed:kimi-code provider); Moonshot publishes no per-token rate for this id and LiteLLM has no entry for it',
+      source: 'https://moonshotai.github.io/kimi-code/en/configuration/config-files.html',
+      date: '2026-12-10',
+    };
+    out[id] = entry;
+    out[`kimi-code/${id}`] = entry;
+  }
+  return out;
+}
+
 export interface UnpricedModel {
   reason: string;
   source: string;
@@ -181,6 +201,7 @@ export interface UnpricedModel {
 
 /** Models agents record that have no published per-token rate. `stats` lists their calls as unpriced, with this reason. */
 export const UNPRICED_MODELS: Readonly<Record<string, UnpricedModel>> = {
+  ...kimiCodePlan(),
   'codex-auto-review': {
     reason: 'the model behind Codex Auto-review, which checks approval requests; OpenAI publishes no per-token rate for it',
     source: 'https://developers.openai.com/codex/sandboxing/auto-review',

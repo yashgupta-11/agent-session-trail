@@ -1,0 +1,6 @@
+{"type": "metadata", "protocol_version": "1.10"}
+{"timestamp": 1765000001.5, "message": {"type": "TurnBegin", "payload": {"user_input": "Find scripts."}}}
+{"timestamp": 1765000001.51, "message": {"type": "StepBegin", "payload": {"n": 1}}}
+{"timestamp": 1765000001.52, "message": {"type": "ContentPart", "payload": {"type": "text", "text": "build, test, lint."}}}
+{"timestamp": 1765000001.53, "message": {"type": "StatusUpdate", "payload": {"context_usage": 0.1, "context_tokens": 2540, "max_context_tokens": 262144, "token_usage": {"input_other": 2500, "output": 20, "input_cache_read": 0, "input_cache_creation": 0}, "message_id": "chatcmpl-sub-1", "plan_mode": false, "mcp_status": null}}}
+{"timestamp": 1765000001.54, "message": {"type": "TurnEnd", "payload": {}}}

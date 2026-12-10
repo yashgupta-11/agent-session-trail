@@ -1,0 +1,16 @@
+{
+  "agent_id": "a1234567",
+  "subagent_type": "coder",
+  "status": "completed",
+  "description": "Find scripts",
+  "created_at": 1765000001.45,
+  "updated_at": 1765000001.55,
+  "last_task_id": null,
+  "launch_spec": {
+    "agent_id": "a1234567",
+    "subagent_type": "coder",
+    "model_override": null,
+    "effective_model": "kimi-k2.5",
+    "created_at": 1765000001.45
+  }
+}

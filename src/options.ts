@@ -60,6 +60,16 @@ export interface FindOptions {
   cursorUserDirs?: readonly string[];
   /** Cursor Agent CLI and Agents Window folder (holding `projects/` and `chats/`). Default `~/.cursor`. */
   cursorHome?: string;
+  /**
+   * Kimi Code homes (each holding `sessions/`). Default: KIMI_CODE_HOME,
+   * else `~/.kimi-code`, plus the home of the runtime inside the Kimi
+   * desktop app (`kimi-desktop/daimon-share/daimon/runtime/kimi-code/home`
+   * under `~/Library/Application Support`, `~/.config`, `~/.local/share` and
+   * `%APPDATA%`); every one is probed.
+   */
+  kimiCodeHomes?: readonly string[];
+  /** The older Kimi CLI's share folder (holding `sessions/` and `kimi.json`). Default: KIMI_SHARE_DIR, else `~/.kimi`. */
+  kimiShareDir?: string;
   /** Include archived sessions (Codex `archived_sessions/`). Default true. */
   includeArchived?: boolean;
   /** Include subagent transcripts. Default true. */

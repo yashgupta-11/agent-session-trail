@@ -2,6 +2,12 @@
 
 All notable changes to this package are listed here, newest first. Versions follow [Semantic Versioning](https://semver.org/). While the version is 0.x, a release that breaks the public API or the event schema raises the minor version (0.1 to 0.2) and says so under "Breaking"; fixes and additions raise the patch version.
 
+## Unreleased
+
+### Added
+
+- Kimi Code and the older Kimi CLI (Moonshot), as the agent `kimi-code`. Kimi Code wire logs (`~/.kimi-code/sessions/<workspace>/<session>/agents/<agent>/wire.jsonl`, `KIMI_CODE_HOME`, and the runtime home inside the Kimi desktop app) and Kimi CLI sessions (`~/.kimi/sessions`, `KIMI_SHARE_DIR`: the wire log, or the context file for sessions older than the wire log) are read into the schema, subagents included. Usage comes from each `usage.record` (Kimi Code) or `StatusUpdate` (Kimi CLI); model aliases are resolved to model ids where the file names them. `doctor` reports unknown record types and fields against Kimi Code's generated record manifest and Kimi CLI's wire types. New options `kimiCodeHomes` and `kimiShareDir`. The Kimi Code sign-in models (`kimi-for-coding`, `kimi-for-coding-highspeed`, `k3`) are listed in `UNPRICED_MODELS`.
+
 ## 0.1.1 (2026-12-05)
 
 ### Fixed

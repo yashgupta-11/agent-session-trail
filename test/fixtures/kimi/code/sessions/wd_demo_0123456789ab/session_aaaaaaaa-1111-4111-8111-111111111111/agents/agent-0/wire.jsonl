@@ -1,0 +1,10 @@
+{"type":"metadata","protocol_version":"1.5","created_at":1796000006020,"min_protocol_version":"1.5"}
+{"type":"profile.bind","agentId":"agent-0","modelAlias":"kimi-code/k3","profileName":"coder","thinkingEffort":"high","systemPrompt":"You are a helper.","disallowedTools":[],"time":1796000006021}
+{"type":"turn.prompt","agentId":"agent-0","input":[{"type":"text","text":"Find where routes are registered."}],"origin":{"kind":"system_trigger","name":"subagent"},"promptId":"msg_s1","turnId":0,"trigger":"normal","time":1796000006022}
+{"type":"context.append_message","agentId":"agent-0","message":{"role":"user","content":[{"type":"text","text":"Find where routes are registered."}],"toolCalls":[],"id":"msg_s1","origin":{"kind":"system_trigger","name":"subagent"}},"time":1796000006023}
+{"type":"llm.request","agentId":"agent-0","kind":"loop","provider":"managed:kimi-code","model":"k3","modelAlias":"kimi-code/k3","toolSelect":false,"systemPromptHash":"h1","toolsHash":"h2","messageCount":2,"time":1796000006030}
+{"type":"context.append_loop_event","agentId":"agent-0","event":{"type":"step.begin","uuid":"sstep-1","turnId":"0","step":1},"time":1796000006031}
+{"type":"context.append_loop_event","agentId":"agent-0","event":{"type":"content.part","uuid":"spart-1","turnId":"0","step":1,"stepUuid":"sstep-1","block":0,"part":{"type":"text","text":"Routes are in server.ts."}},"time":1796000006040}
+{"type":"usage.record","agentId":"agent-0","model":"kimi-code/k3","usage":{"inputOther":3000,"output":25,"inputCacheRead":0,"inputCacheCreation":0},"usageScope":"turn","time":1796000006041}
+{"type":"context.append_loop_event","agentId":"agent-0","event":{"type":"step.end","uuid":"sstep-1","turnId":"0","step":1,"finishReason":"end_turn","usage":{"inputOther":3000,"output":25,"inputCacheRead":0,"inputCacheCreation":0}},"time":1796000006042}
+{"type":"turn.ended","agentId":"agent-0","turnId":0,"reason":"completed","durationMs":20,"replyModel":{"provider":"kimi","model":"k3"},"time":1796000006043}

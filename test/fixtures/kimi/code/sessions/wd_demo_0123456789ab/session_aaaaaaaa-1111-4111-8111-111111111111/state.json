@@ -1,0 +1,28 @@
+{
+  "id": "session_aaaaaaaa-1111-4111-8111-111111111111",
+  "version": 2,
+  "cwd": "/work/demo",
+  "createdAt": 1796000000000,
+  "updatedAt": 1796000007040,
+  "archived": false,
+  "title": "Health check",
+  "titleKind": "generated",
+  "agents": {
+    "main": {
+      "homedir": "/k/sessions/wd_demo_0123456789ab/session_aaaaaaaa-1111-4111-8111-111111111111/agents/main",
+      "type": "main"
+    },
+    "agent-0": {
+      "homedir": "/k/sessions/wd_demo_0123456789ab/session_aaaaaaaa-1111-4111-8111-111111111111/agents/agent-0",
+      "type": "sub",
+      "parentAgentId": "main",
+      "labels": {
+        "parentAgentId": "main",
+        "profileName": "coder"
+      }
+    }
+  },
+  "custom": {},
+  "lastTurnReason": "cancelled",
+  "clientKind": "cli"
+}

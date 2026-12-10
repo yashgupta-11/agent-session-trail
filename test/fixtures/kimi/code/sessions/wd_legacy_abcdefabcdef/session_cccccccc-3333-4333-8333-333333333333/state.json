@@ -1,0 +1,20 @@
+{
+  "id": "session_cccccccc-3333-4333-8333-333333333333",
+  "version": 2,
+  "cwd": "/work/legacy",
+  "createdAt": 1795913600000,
+  "updatedAt": 1795913600000,
+  "archived": true,
+  "title": "List the files.",
+  "agents": {
+    "main": {
+      "homedir": "/k",
+      "type": "main",
+      "parentAgentId": null
+    }
+  },
+  "custom": {
+    "imported_from_kimi_cli": true,
+    "kimi_cli_session_id": "dddddddd-4444-4444-8444-444444444444"
+  }
+}

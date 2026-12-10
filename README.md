@@ -8,7 +8,7 @@ Status: version 0.1.1. The API may change before 1.0 (see [Stability](#stability
 
 What the package provides:
 
-- Twelve agents behind one schema.
+- Thirteen agents behind one schema.
 - A `doctor` command that reports, per agent and agent version, every record type and field the adapters do not know, with `--strict` for CI and `--redact` for pasting a report into a public issue (`--redact` replaces every path with the agent name and a short hash).
 - Token usage mapped to one rule for every agent, including agents that changed their own rule over time (the adapters apply the rule in force when each record was written).
 - Model calls copied into resumed and forked sessions are counted once.
@@ -38,6 +38,7 @@ Installing the package provides the `agent-session-trail` command. `npx agent-se
 | Continue | `~/.continue/sessions` | JSON | Published types and fixtures |
 | Goose | `sessions/sessions.db` in its data folders | SQLite | Published DDL and fixtures |
 | Cursor | `User/globalStorage/state.vscdb` in Cursor's user folder; `~/.cursor` for the Agent CLI | SQLite key-value rows; JSONL transcripts | Other parsers and fixtures |
+| Kimi Code | `~/.kimi-code/sessions`, `KIMI_CODE_HOME`, the Kimi desktop app's runtime home; `~/.kimi/sessions` and `KIMI_SHARE_DIR` for the older Kimi CLI | JSONL wire logs; JSONL context files | Published source and fixtures |
 
 Every location honours the environment variable the agent itself reads, and every default resolves under a `home` option, so tests and tools can point the library at any folder. [docs/formats.md](docs/formats.md) holds the per-agent source trail: where each agent stores history, its record shapes, the source files that write them and other parsers.
 
@@ -46,6 +47,8 @@ Every location honours the environment variable the agent itself reads, and ever
 Only Claude Code and Codex CLI have been read against real files. The other adapters follow each agent's published source at pinned commits and are tested on hand-made files. Token rules for the older history of those agents are the most likely place for an error. Reports from people who use those agents are the most useful contribution, made with `agent-session-trail doctor --redact` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Cursor keeps no usable token counts on disk: current builds write every count as zero and the Agent CLI writes none. agent-session-trail reports Cursor usage only where a real count exists, never estimates it, and marks every other session `usageRecorded: false` (unknown, not free). Cursor is closed source, so its adapter is reverse-engineered from open parsers and is the most likely to drift.
+
+Kimi Code records the model alias from its config (`kimi-code/kimi-for-coding`) on each call. The model id comes from the same file where it names one (a request record, or the model steps of the turn); otherwise the alias stays. The models of the Kimi Code sign-in (`kimi-for-coding`, `kimi-for-coding-highspeed`, `k3`) have no published per-token rate, so `stats` lists their calls as unpriced. Sessions that Kimi Code imported from the older Kimi CLI, and Kimi CLI sessions older than its wire log, hold no token counts and are marked `usageRecorded: false`.
 
 ## Requirements
 
@@ -223,6 +226,7 @@ Steps for a new agent:
 | Continue | No | continuedev/continue types |
 | Goose | No | aaif-goose/goose DDL and source |
 | Cursor | No | Reverse-engineered: codeburn and jazzyalex/agent-sessions parsers; token counts are zero in current builds |
+| Kimi Code and Kimi CLI | No | MoonshotAI/kimi-code source and its generated wire record manifest; MoonshotAI/kimi-cli source |
 
 ## Stability
 

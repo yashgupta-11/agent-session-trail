@@ -37,7 +37,8 @@ Parsers by other projects:
 - codeburn (getagentseal/codeburn, MIT): Cursor, Copilot CLI, Cline and Gemini CLI.
 - jazzyalex/agent-sessions (MIT): Cursor and Copilot CLI.
 - tokscale (junhoyeo/tokscale, MIT): Gemini CLI, Copilot CLI, Roo Code and Kilo Code.
-- ccusage (ccusage/ccusage, MIT): Copilot CLI.
+- ccusage (ccusage/ccusage, MIT): Copilot CLI, and Kimi Code as a cross-check.
+- agentsview (kenn-io/agentsview, MIT): the Kimi desktop app's session folders.
 - splitrail (Piebald-AI/splitrail, MIT): Copilot CLI and Qwen Code.
 
 The agents' own sources and types:
@@ -52,3 +53,5 @@ The agents' own sources and types:
 - GitHub Copilot SDK session event schema (microsoft/copilot-sdk, MIT).
 - Continue (continuedev/continue, Apache-2.0).
 - Goose (aaif-goose/goose, Apache-2.0).
+- Kimi Code (MoonshotAI/kimi-code, MIT), read at commit 2dc6a9a97b56cc8480983f56154c56acbebe886c: the wire record manifest, the official wire reader, the session layout and the usage writer.
+- Kimi CLI (MoonshotAI/kimi-cli, Apache-2.0), read at commit 9ab1286b8fe4e6bcd116949a27ce5e0ac3389c82: the wire message types, the kosong message and usage models, and the session layout.

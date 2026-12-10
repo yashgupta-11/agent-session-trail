@@ -8,7 +8,7 @@ export { ADAPTERS, adapterFor } from './adapters/registry.js';
 export { readJsonl } from './adapters/jsonl.js';
 export type { Adapter, ReadContext, RecordParser, RecordResult } from './adapters/types.js';
 export { readEvents, readSession, peekSession, SessionBuilder, type ReadOptions } from './read.js';
-export { readLines, DEFAULT_MAX_LINE_BYTES, type LineItem, type LineOptions } from './lines.js';
+export { readLines, zstdAvailable, ZSTD_MISSING, DEFAULT_MAX_LINE_BYTES, type LineItem, type LineOptions } from './lines.js';
 export { UsageAggregator, CallIndex, dayOf, type UsageRow, type UsageOptions } from './stats.js';
 export {
   collectUsage,

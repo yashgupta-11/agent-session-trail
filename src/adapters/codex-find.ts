@@ -25,10 +25,10 @@ const ROLLOUT_ID = new RegExp(`(${UUID})\\.jsonl(?:\\.zst)?$`, 'i');
 export const rolloutId = (name: string): string =>
   ROLLOUT_NAME.exec(name)?.[1] ?? ROLLOUT_ID.exec(name)?.[1] ?? name.replace(/^rollout-/, '').replace(/\.jsonl(\.zst)?$/, '');
 
-/** A rollout Codex compressed with zstd; this library does not decompress it (see codex.ts). */
-export const isCompressedRollout = (path: string): boolean => path.endsWith('.jsonl.zst');
+/** A rollout Codex compressed with zstd; read through Node's zstd decoder where it has one (see codex.ts). */
+export const isCompressedRollout = (path: string): boolean => path.toLowerCase().endsWith('.jsonl.zst');
 
-/** Start of the detail of the one event a compressed rollout yields; `doctor` counts these as not read. */
+/** Start of the detail of the one event a compressed rollout yields on a Node without zstd; `doctor` counts these as not read. */
 export const COMPRESSED_NOT_READ = 'compressed rollout not read';
 
 /**
@@ -45,13 +45,23 @@ export const COMPRESSED_NOT_READ = 'compressed rollout not read';
  * an archived parent came after its live fork. The time in the name is local
  * time; the order can only go wrong for a fork made within the hour a clock
  * change repeats.
+ *
+ * A compressed rollout (`.jsonl.zst`) is left out when a plain file of the
+ * same name (without `.zst`) is listed anywhere in the same home, whether
+ * or not `modifiedSince` keeps the plain one. Both exist for a moment while
+ * Codex compresses a rollout or turns one back into plain text to append to
+ * it, and Codex itself prefers the plain file (`existing_rollout_path` in
+ * codex-rs/rollout/src/compression.rs at rust-v0.174.0): the plain file is
+ * the one that can still be newer.
  */
 export async function* findCodex(options: FindOptions): AsyncGenerator<SessionRef> {
   const home = codexHome(options);
   const seen = new Set<string>();
-  const refs: SessionRef[] = [];
-  for await (const r of walk(join(home, 'sessions'), options.modifiedSince, 0, seen)) refs.push(r);
-  if (options.includeArchived !== false) for await (const r of walk(join(home, 'archived_sessions'), options.modifiedSince, 0, seen)) refs.push(r);
+  const plain = new Set<string>();
+  const found: SessionRef[] = [];
+  for await (const r of walk(join(home, 'sessions'), options.modifiedSince, 0, seen, plain)) found.push(r);
+  if (options.includeArchived !== false) for await (const r of walk(join(home, 'archived_sessions'), options.modifiedSince, 0, seen, plain)) found.push(r);
+  const refs = found.filter((r) => !isCompressedRollout(r.file) || !plain.has(basename(r.file).slice(0, -'.zst'.length)));
   // By name, then by path so that two files of one name (a copy left in both
   // folders) keep a fixed order. Compared as plain strings, like `list`.
   const key = (r: SessionRef): string => basename(r.file);
@@ -59,12 +69,13 @@ export async function* findCodex(options: FindOptions): AsyncGenerator<SessionRe
   yield* refs;
 }
 
-async function* walk(dir: string, since: Date | undefined, depth: number, seen: Set<string>): AsyncGenerator<SessionRef> {
+async function* walk(dir: string, since: Date | undefined, depth: number, seen: Set<string>, plain: Set<string>): AsyncGenerator<SessionRef> {
   if (depth > 4 || !(await visitOnce(dir, seen))) return;
   for (const e of await list(dir)) {
     const path = join(dir, e.name);
-    if (e.dir) yield* walk(path, since, depth + 1, seen);
+    if (e.dir) yield* walk(path, since, depth + 1, seen, plain);
     else if (e.file && e.name.startsWith('rollout-') && (e.name.endsWith('.jsonl') || e.name.endsWith('.jsonl.zst'))) {
+      if (e.name.endsWith('.jsonl')) plain.add(e.name);
       const ref = await makeRef('codex', path, rolloutId(e.name), {}, since);
       if (ref) yield ref;
     }
@@ -73,7 +84,8 @@ async function* walk(dir: string, since: Date | undefined, depth: number, seen: 
 
 export const codexRefFor = (file: string): Promise<SessionRef> => refAt('codex', file, rolloutId(basename(file)), {});
 
-export const codexClaims = (path: string): boolean => basename(path).startsWith('rollout-') || /[\\/]\.codex[\\/]/.test(path);
+/** Only Codex writes `.jsonl.zst` among the supported agents, and a compressed file cannot be sniffed by its text. */
+export const codexClaims = (path: string): boolean => basename(path).startsWith('rollout-') || /[\\/]\.codex[\\/]/.test(path) || isCompressedRollout(path);
 
 /** Codex rollouts open with session metadata (wrapped since mid-2025, bare before). */
 const CODEX_START = /^\s*\{.*"type"\s*:\s*"(session_meta|response_item|event_msg|turn_context|compacted)"|^\s*\{"(id|record_type)"\s*:/;

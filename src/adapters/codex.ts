@@ -46,7 +46,7 @@
  * `archived_sessions` in one order by file name (which starts with the
  * creation time) so a parent always comes before its forks. When the origin
  * is not read (a `--since` window that starts after its last write, a file
- * that was deleted or compressed), the copy is the only record of the call,
+ * that was deleted, or compressed and read on a Node without zstd), the copy is the only record of the call,
  * and dating it on the fork day would move old spend into the window. What
  * a copied line keeps of the original time is inside the payloads, which are
  * copied whole: the turn's `started_at` on `task_started` (Unix seconds,
@@ -190,14 +190,14 @@ import { COMPRESSED_NOT_READ, codexClaims, codexRefFor, codexSniff, findCodex, i
 import { fileFingerprint } from '../fsutil.js';
 import { readJsonl } from './jsonl.js';
 import { HISTORY_NOT_READ, resolveHistory, type HistorySegment } from './codex-history.js';
-import { readLines, type LineOptions } from '../lines.js';
+import { readLines, zstdAvailable, type LineOptions } from '../lines.js';
 import type { Adapter, ReadContext, RecordParser, RecordResult } from './types.js';
 
 export const codex: Adapter = {
   agent: 'codex',
   find: findCodex,
   refFor: codexRefFor,
-  read: (ref, ctx) => (isCompressedRollout(ref.file) ? compressedRollout(ref, ctx) : readRollout(ref, ctx)),
+  read: (ref, ctx) => (isCompressedRollout(ref.file) && !zstdAvailable() ? compressedRollout(ref, ctx) : readRollout(ref, ctx)),
   fingerprint: fileFingerprint,
   claims: codexClaims,
   sniff: codexSniff,
@@ -206,17 +206,21 @@ export const codex: Adapter = {
 type Base = { line: number; timestamp?: string; recordId?: string };
 
 /**
- * A `.jsonl.zst` rollout. Codex can compress rollouts older than seven days
- * (feature `local_thread_store_compression`, codex-rs/rollout/src/
- * compression.rs at rust-v0.174.0). Reading one needs a zstd decoder, which
- * Node's zlib has only from 22.15 and which this library does not use yet, so
- * the file is listed (discovery finds it, so it is not silently missing) and
- * read as one unknown event saying why. `doctor` counts these as not read and
- * `doctor --strict` fails on them; stats has no usage for them.
+ * A `.jsonl.zst` rollout on a Node without zstd. Codex can compress rollouts
+ * older than seven days (feature `local_thread_store_compression`,
+ * codex-rs/rollout/src/compression.rs at rust-v0.174.0: one zstd frame of
+ * the plain file, level 3). Where Node's zlib has a zstd decoder (22.15 and
+ * later, 23.8 and later) such a rollout is read like a plain one: readLines
+ * decompresses it as it streams, so every reader (events, peek, usage,
+ * doctor, the cache's fingerprint of the compressed file) treats it alike.
+ * On an older Node the file is still listed (discovery finds it, so it is
+ * not silently missing) and read as one unknown event saying why. `doctor`
+ * counts these as not read and `doctor --strict` fails on them; stats counts
+ * the session as unreadable.
  */
 async function* compressedRollout(ref: SessionRef, ctx: Parameters<Adapter['read']>[1]): AsyncGenerator<SessionEvent> {
   ctx.report({ type: '<compressed>', status: 'invalid', unknownFields: [] });
-  yield { kind: 'unknown', line: 1, reason: 'read_error', detail: `${COMPRESSED_NOT_READ}: ${ref.file.split(/[\\/]/).pop()} is zstd-compressed and this version does not decompress rollouts` };
+  yield { kind: 'unknown', line: 1, reason: 'read_error', detail: `${COMPRESSED_NOT_READ}: ${ref.file.split(/[\\/]/).pop()} is zstd-compressed and Node ${process.versions.node} has no zstd decoder; reading it needs Node 22.15 or later` };
 }
 
 /**

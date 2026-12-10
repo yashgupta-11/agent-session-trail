@@ -389,6 +389,7 @@ async function cmdStats(a: Args): Promise<void> {
       sessionsUnreadable: report.unreadable - report.unreadableStores,
       storesUnreadable: report.unreadableStores,
       unreadableNeedingSqlite: report.unreadableNeedingSqlite,
+      unreadableNeedingZstd: report.unreadableNeedingZstd,
       undatedCallsOutsideWindow: report.undatedOutsideWindow,
       prices: report.prices,
       total,
@@ -406,7 +407,11 @@ async function cmdStats(a: Args): Promise<void> {
   const notes: string[] = [];
   if (report.unreadable) {
     // Without this line a locked database, or every SQLite store on an older Node, would just be absent from the totals.
-    const sqlite = report.unreadableNeedingSqlite ? ` (${n(report.unreadableNeedingSqlite)} need node:sqlite, Node 22.13 or later)` : '';
+    const needs = [
+      ...(report.unreadableNeedingSqlite ? [`${n(report.unreadableNeedingSqlite)} need node:sqlite, Node 22.13 or later`] : []),
+      ...(report.unreadableNeedingZstd ? [`${n(report.unreadableNeedingZstd)} need zstd, Node 22.15 or later`] : []),
+    ];
+    const sqlite = needs.length ? ` (${needs.join('; ')})` : '';
     // A store discovery could not open is one entry however many sessions it holds, so it is named as a store.
     const what = [
       ...(report.unreadable > report.unreadableStores ? [plural(report.unreadable - report.unreadableStores, 'session')] : []),

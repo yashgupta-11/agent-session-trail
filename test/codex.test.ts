@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { readSession } from '../src/read.js';
 import { runDoctor } from '../src/doctor.js';
 import { collectUsage } from '../src/usage.js';
-import { CODEX_LEGACY, CODEX_MAIN, CODEX_MID, CODEX_SUB, FIXTURES, NO_HOME, collect, ofKind } from './helpers.js';
+import { CODEX_LEGACY, CODEX_MAIN, CODEX_MAIN_ZST, CODEX_MID, CODEX_SUB, FIXTURES, HAS_ZSTD, NO_HOME, collect, ofKind } from './helpers.js';
 
 test('current format: messages, tools, usage, compaction, turns', async () => {
   const { events, reports } = await collect(CODEX_MAIN);
@@ -260,7 +260,7 @@ test('rollback and goal events written by every covered release are known, not d
   assert.equal(doc.clean, true, JSON.stringify(doc.agents[0]?.versions));
 });
 
-test('rollout names: a reverted thread keeps its session id; a compressed rollout is listed and reported as not read', async () => {
+test('rollout names: a reverted thread keeps its session id; a compressed rollout is listed, and read where this Node has zstd', async () => {
   const { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
@@ -273,16 +273,21 @@ test('rollout names: a reverted thread keeps its session id; a compressed rollou
   const rollout = '77777777-7777-4777-8777-777777777777';
   // codex-rs/rollout/src/rollout_file_name.rs: rollout-<time>-<thread id>_<rollout id>.jsonl
   copyFileSync(CODEX_MAIN, join(day, `rollout-2026-11-20T11-00-00-${thread}_${rollout}.jsonl`));
-  writeFileSync(join(day, 'rollout-2026-11-20T09-00-00-eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee.jsonl.zst'), Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0, 0, 0, 0]));
+  copyFileSync(CODEX_MAIN_ZST, join(day, 'rollout-2026-11-20T09-00-00-eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee.jsonl.zst'));
   const ids: string[] = [];
   for await (const r of findSessions({ home: NO_HOME, env: {}, agents: ['codex'], codexHome: home })) ids.push(r.id);
   assert.deepEqual(ids.sort(), ['33333333-3333-4333-8333-333333333333', 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee']);
   const doc = await runDoctor({ home: NO_HOME, env: {}, agents: ['codex'], codexHome: home });
   const a = doc.agents.find((x) => x.agent === 'codex')!;
-  assert.equal(a.compressedNotRead, 1);
   assert.equal(doc.clean, true, 'not read is not drift');
-  assert.match(a.notes.join('\n'), /1 compressed rollout \(\.jsonl\.zst\) not read/);
-  assert.match(strictFailure(doc) ?? '', /1 compressed file not read/);
+  if (HAS_ZSTD) {
+    assert.equal(a.compressedNotRead, undefined);
+    assert.equal(strictFailure(doc), undefined);
+  } else {
+    assert.equal(a.compressedNotRead, 1);
+    assert.match(a.notes.join('\n'), /1 compressed rollout \(\.jsonl\.zst\) not read/);
+    assert.match(strictFailure(doc) ?? '', /1 compressed file not read/);
+  }
 });
 
 test('a subagent started with its parent\'s last turn counts the copied call once', async () => {

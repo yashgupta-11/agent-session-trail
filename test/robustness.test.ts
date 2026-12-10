@@ -9,7 +9,7 @@ import type { AgentId } from '../src/schema.js';
 import { DoctorAggregator, runDoctor, strictFailure } from '../src/doctor.js';
 import { SQLITE_MISSING } from '../src/sqlite.js';
 import { collectUsage } from '../src/usage.js';
-import { CLAUDE_MAIN, CLAUDE_OLD, CODEX_LEGACY, CODEX_MAIN, CODEX_MID, FIXTURES, HAS_SQLITE, NO_HOME, buildDb, sqliteTest, tokenRuleSql, settle } from './helpers.js';
+import { CLAUDE_MAIN, CLAUDE_OLD, CODEX_LEGACY, CODEX_MAIN, CODEX_MID, FIXTURES, HAS_SQLITE, HAS_ZSTD, NO_HOME, buildDb, sqliteTest, tokenRuleSql, settle } from './helpers.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'agent-session-trail-test-'));
 
@@ -142,7 +142,7 @@ test('collectUsage counts the sessions and whole stores it could not read (a com
   const claude = join(root, 'claude');
   mkdirSync(join(claude, 'projects', '-work-demo'), { recursive: true });
   fs.copyFileSync(CLAUDE_MAIN, join(claude, 'projects', '-work-demo', '11111111-1111-4111-8111-111111111111.jsonl'));
-  // A compressed Codex rollout: one session this version does not read.
+  // A damaged compressed Codex rollout: unreadable with or without zstd.
   const codex = join(root, 'codex');
   const day = join(codex, 'sessions', '2026', '11', '20');
   mkdirSync(day, { recursive: true });
@@ -155,6 +155,7 @@ test('collectUsage counts the sessions and whole stores it could not read (a com
     assert.equal(report.unreadable, 2, JSON.stringify(opts));
     assert.equal(report.unreadableStores, 1, 'the damaged database is one store, not one session');
     assert.equal(report.unreadableNeedingSqlite, HAS_SQLITE ? 0 : 1, JSON.stringify(opts));
+    assert.equal(report.unreadableNeedingZstd, HAS_ZSTD ? 0 : 1, JSON.stringify(opts));
     assert.ok(report.rows.length > 0, 'the readable session still counts');
   }
 });

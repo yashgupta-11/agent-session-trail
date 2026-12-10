@@ -44,7 +44,7 @@
 import { stat, open } from 'node:fs/promises';
 import { basename, dirname, join, sep } from 'node:path';
 import { list, visitOnce } from '../fsutil.js';
-import { readLines, type LineOptions } from '../lines.js';
+import { fileChunks, isZstdFile, readLines, zstdAvailable, type LineOptions } from '../lines.js';
 import { isObj, num, obj, str, type Obj } from '../util.js';
 
 /** Start of the detail of the event a rollout yields when its referenced history could not be read; `doctor` counts these. */
@@ -113,7 +113,10 @@ function homeOf(file: string): string | undefined {
 /**
  * Where the rollout with this id lies: first the folder of the file that
  * references it (a fork made the same day), then every rollout folder of
- * the same Codex home. A plain file wins over a compressed one.
+ * the same Codex home. A plain file anywhere wins over a compressed one, as
+ * in Codex (`existing_rollout_path`, codex-rs/rollout/src/compression.rs);
+ * a compressed one is returned as `file` only when this Node can
+ * decompress it, else as `compressed`.
  */
 async function findRollout(from: string, id: string): Promise<{ file?: string; compressed?: string }> {
   const matches = (name: string): boolean => {
@@ -151,7 +154,8 @@ async function findRollout(from: string, id: string): Promise<{ file?: string; c
       if (found) return { file: found };
     }
   }
-  return compressed === undefined ? {} : { compressed };
+  if (compressed === undefined) return {};
+  return zstdAvailable() ? { file: compressed } : { compressed };
 }
 
 /** The first record of a file, parsed, or a reason it cannot be read. */
@@ -209,6 +213,28 @@ async function endsLineAt(file: string, offset: number): Promise<boolean> {
 }
 
 /**
+ * The file's size, and whether the byte just before `offset` ends a line.
+ * The offset counts bytes of the plain text, so for a compressed rollout
+ * both come from decompressing it up to the offset (the size is then at
+ * most `offset`, which is all the caller compares); for a plain file from
+ * `stat` and one read.
+ */
+async function sizeAndEnd(file: string, offset: number, options: LineOptions): Promise<{ size: number; endsLine: boolean }> {
+  if (!isZstdFile(file)) {
+    const size = (await stat(file)).size;
+    return { size, endsLine: size >= offset && (await endsLineAt(file, offset)) };
+  }
+  let size = 0;
+  let last = -1;
+  for await (const chunk of fileChunks(file, options.highWaterMark ?? 1024 * 1024, offset)) {
+    if (!chunk.length) continue;
+    size += chunk.length;
+    last = chunk[chunk.length - 1]!;
+  }
+  return { size, endsLine: size >= offset && last === 0x0a };
+}
+
+/**
  * Follow a rollout's `history_base` to every rollout it inherits from and
  * check each part. Returns the parts oldest first, or what went wrong.
  * Never throws.
@@ -235,7 +261,7 @@ async function resolve(file: string, base: unknown, options: LineOptions): Promi
     seen.add(pos.rolloutId);
     const found = await findRollout(from, pos.rolloutId);
     if (found.file === undefined) {
-      return { problem: found.compressed !== undefined ? `rollout ${pos.rolloutId} is compressed (.jsonl.zst) and this version does not decompress rollouts` : `rollout ${pos.rolloutId} was not found` };
+      return { problem: found.compressed !== undefined ? `rollout ${pos.rolloutId} is compressed (.jsonl.zst) and Node ${process.versions.node} has no zstd decoder (Node 22.15 or later has one)` : `rollout ${pos.rolloutId} was not found` };
     }
     const header = await firstRecord(found.file, options);
     if (typeof header === 'string') return { problem: `rollout ${pos.rolloutId} ${header}` };
@@ -252,9 +278,9 @@ async function resolve(file: string, base: unknown, options: LineOptions): Promi
       segment.endOrdinal = pos.endOrdinal;
     } else {
       if (pos.endByte === undefined) return { problem: `the reference into rollout ${pos.rolloutId} gives no byte offset, and its lines carry no record numbers` };
-      const size = (await stat(found.file)).size;
+      const { size, endsLine } = await sizeAndEnd(found.file, pos.endByte, options);
       if (size < pos.endByte) return { problem: `rollout ${pos.rolloutId} is ${size} bytes, shorter than the reference point ${pos.endByte}` };
-      if (!(await endsLineAt(found.file, pos.endByte))) return { problem: `the reference point ${pos.endByte} is not the end of a line in rollout ${pos.rolloutId}` };
+      if (!endsLine) return { problem: `the reference point ${pos.endByte} is not the end of a line in rollout ${pos.rolloutId}` };
       segment.endByte = pos.endByte;
     }
     segments.unshift(segment);

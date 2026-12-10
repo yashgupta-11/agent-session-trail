@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { readEvents, type ReadOptions } from '../src/read.js';
 import type { RecordReport, SessionEvent, SessionRef } from '../src/schema.js';
 import { sqliteAvailable } from '../src/sqlite.js';
+import { zstdAvailable } from '../src/lines.js';
 
 /** Whether this Node has node:sqlite (22.13 and later). */
 export const HAS_SQLITE = await sqliteAvailable();
@@ -16,6 +17,19 @@ export const HAS_SQLITE = await sqliteAvailable();
 export const sqliteTest = (name: string, fn: () => Promise<void>): void => {
   if (HAS_SQLITE) test(name, fn);
   else test(name, { skip: 'node:sqlite needs Node 22.13 or later' }, fn);
+};
+
+/** Whether this Node has a zstd decoder (22.15 and later, 23.8 and later). CI runs 22.12.0 and 22.13.0 without one. */
+export const HAS_ZSTD = zstdAvailable();
+/** A test that reads a compressed (`.zst`) file. On Node without zstd it is skipped with the reason, and codex-zstd.test.ts checks the fallback instead. */
+export const zstdTest = (name: string, fn: () => Promise<void>): void => {
+  if (HAS_ZSTD) test(name, fn);
+  else test(name, { skip: 'zstd needs Node 22.15 or later' }, fn);
+};
+/** As zstdTest, for the behaviour of a Node without zstd. */
+export const noZstdTest = (name: string, fn: () => Promise<void>): void => {
+  if (!HAS_ZSTD) test(name, fn);
+  else test(name, { skip: 'this Node has zstd' }, fn);
 };
 
 /** Tests run from .test-build/test/, fixtures stay in test/fixtures/. */
@@ -33,6 +47,8 @@ export const CLAUDE_DRIFT = FIXTURES + 'drift/claude-drift.jsonl';
 export const CODEX_DRIFT = FIXTURES + 'drift/codex-drift.jsonl';
 export const CLAUDE_TYPE_DRIFT = FIXTURES + 'drift/claude-type-drift.jsonl';
 export const CODEX_TYPE_DRIFT = FIXTURES + 'drift/codex-type-drift.jsonl';
+/** CODEX_MAIN compressed with zstd (level 3, one frame, as Codex writes it). Committed, so Node without zstd can test the fallback. */
+export const CODEX_MAIN_ZST = FIXTURES + 'compressed/rollout-2026-11-20T11-00-00-33333333-3333-4333-8333-333333333333.jsonl.zst';
 
 /**
  * A path written with forward slashes, in the form node:path gives it on

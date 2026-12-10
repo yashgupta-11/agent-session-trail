@@ -2,6 +2,18 @@
 
 All notable changes to this package are listed here, newest first. Versions follow [Semantic Versioning](https://semver.org/). While the version is 0.x, a release that breaks the public API or the event schema raises the minor version (0.1 to 0.2) and says so under "Breaking"; fixes and additions raise the patch version.
 
+## Unreleased
+
+### Added
+
+- Codex: rollouts that Codex compressed to `.jsonl.zst` (rollouts older than seven days) are read on Node 22.15 or later, with Node's built-in zstd decoder and no new dependency. Each file is decompressed as it streams and gives the same events, usage, `doctor` checks and cache entries as the plain rollout. A fork or revert that references a compressed rollout reads its history from it, with the byte offset counted in decompressed bytes. When a plain and a compressed rollout of the same name both exist (for a moment while Codex compresses or restores a file), only the plain one is listed and read. A compressed file cut short inside its zstd frame, or holding anything after it, gives a `read_error` event after the lines decoded before the problem, on every Node version.
+- `zstdAvailable()` and `ZSTD_MISSING`. `readLines` decompresses any file whose name ends in `.zst`; on a Node without zstd such a file gives one read error starting with `ZSTD_MISSING`.
+- `UsageReport.unreadableNeedingZstd` (and `unreadableNeedingZstd` in `stats --json`), and the `ReadFailure` value `'zstd'`: compressed rollouts that Node 22.13 and 22.14 cannot read. `stats` names them in its unreadable line.
+
+### Changed
+
+- On Node 22.13 and 22.14, a compressed rollout is still one `read_error` event, counted by `doctor` as not read and not drift; its message and the `doctor` note now name Node 22.15 as the version that reads it.
+
 ## 0.1.1 (2026-12-05)
 
 ### Fixed

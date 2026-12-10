@@ -4,7 +4,7 @@ agent-session-trail is a TypeScript library that reads the session histories cod
 
 Tools that track cost, build memory or audit agent work each parse these files themselves today, and each parser breaks when an agent changes its format. This library is meant to be the shared parser: one place where a format change is fixed, and a `doctor` command that reports the change the day it ships.
 
-Status: version 0.1.1. The API may change before 1.0 (see [Stability](#stability)).
+Status: version 0.1.2. The API may change before 1.0 (see [Stability](#stability)).
 
 What the package provides:
 

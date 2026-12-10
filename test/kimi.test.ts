@@ -228,7 +228,7 @@ test('kimi-code: discovery through options and both variables, subagent and arch
     '/h/.config/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home',
     '/h/.local/share/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home',
     '/h/AppData/Roaming/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home',
-  ].map(native));
+  ]);
 });
 
 test('kimi-code: stats over the whole fixture home count every call once', async () => {

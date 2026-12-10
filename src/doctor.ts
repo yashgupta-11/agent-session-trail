@@ -277,7 +277,7 @@ export class DoctorAggregator {
       }
       if (report.compressedNotRead) {
         compressedNotRead += report.compressedNotRead;
-        report.notes.push(`${plural(report.compressedNotRead, 'compressed rollout')} (.jsonl.zst) not read: reading them needs zstd, Node 22.15 or later (this is Node ${process.versions.node})`);
+        report.notes.push(`${plural(report.compressedNotRead, 'compressed rollout')} (.jsonl.zst) not read: reading them needs zstd, Node 22.15 or later (23.8 or later on Node 23); this is Node ${process.versions.node}`);
       }
       if (report.historyNotRead) {
         const more = report.historyNotRead > this.historyReasons.length ? '; ...' : '';

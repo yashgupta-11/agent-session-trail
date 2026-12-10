@@ -176,7 +176,7 @@ export interface UsageReport {
   unreadableStores: number;
   /** The part of `unreadable` that needs node:sqlite (Node 22.13 or later) to be read. */
   unreadableNeedingSqlite: number;
-  /** The part of `unreadable` that is a compressed Codex rollout (`.jsonl.zst`) and needs zstd (Node 22.15 or later) to be read. */
+  /** The part of `unreadable` that is a compressed Codex rollout (`.jsonl.zst`) and needs zstd (Node 22.15 or later, 23.8 or later on Node 23) to be read. */
   unreadableNeedingZstd: number;
   /** Model calls with no usable timestamp or no single day (a copied call known only between two days), left out of `rows` because `since` or `until` was given (0 without a window: they are then in rows dated "unknown"). */
   undatedOutsideWindow: number;

@@ -409,7 +409,7 @@ async function cmdStats(a: Args): Promise<void> {
     // Without this line a locked database, or every SQLite store on an older Node, would just be absent from the totals.
     const needs = [
       ...(report.unreadableNeedingSqlite ? [`${n(report.unreadableNeedingSqlite)} need node:sqlite, Node 22.13 or later`] : []),
-      ...(report.unreadableNeedingZstd ? [`${n(report.unreadableNeedingZstd)} need zstd, Node 22.15 or later`] : []),
+      ...(report.unreadableNeedingZstd ? [`${n(report.unreadableNeedingZstd)} need zstd, Node 22.15 or later (23.8 or later on Node 23)`] : []),
     ];
     const sqlite = needs.length ? ` (${needs.join('; ')})` : '';
     // A store discovery could not open is one entry however many sessions it holds, so it is named as a store.

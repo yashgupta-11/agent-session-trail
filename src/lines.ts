@@ -35,7 +35,7 @@ export async function* fileChunks(file: string, highWaterMark: number, byteLimit
     yield* createReadStream(file, defined({ highWaterMark, end: byteLimit === undefined ? undefined : byteLimit - 1 })) as AsyncIterable<Buffer>;
     return;
   }
-  if (!createZstdDecompress) throw new Error(`${ZSTD_MISSING} in Node ${process.versions.node}; reading .zst files needs Node 22.15 or later`);
+  if (!createZstdDecompress) throw new Error(`${ZSTD_MISSING} in Node ${process.versions.node}; reading .zst files needs Node 22.15 or later (23.8 or later on Node 23)`);
   // Only the bytes of the first frame reach the decoder, and the frame's
   // own structure is checked as it passes (ZstdFrame): Node 22 and 23 end a
   // cut or damaged frame quietly with whatever they decoded, often nothing,

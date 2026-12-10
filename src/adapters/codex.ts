@@ -220,7 +220,7 @@ type Base = { line: number; timestamp?: string; recordId?: string };
  */
 async function* compressedRollout(ref: SessionRef, ctx: Parameters<Adapter['read']>[1]): AsyncGenerator<SessionEvent> {
   ctx.report({ type: '<compressed>', status: 'invalid', unknownFields: [] });
-  yield { kind: 'unknown', line: 1, reason: 'read_error', detail: `${COMPRESSED_NOT_READ}: ${ref.file.split(/[\\/]/).pop()} is zstd-compressed and Node ${process.versions.node} has no zstd decoder; reading it needs Node 22.15 or later` };
+  yield { kind: 'unknown', line: 1, reason: 'read_error', detail: `${COMPRESSED_NOT_READ}: ${ref.file.split(/[\\/]/).pop()} is zstd-compressed and Node ${process.versions.node} has no zstd decoder; reading it needs Node 22.15 or later (23.8 or later on Node 23)` };
 }
 
 /**

@@ -261,7 +261,7 @@ async function resolve(file: string, base: unknown, options: LineOptions): Promi
     seen.add(pos.rolloutId);
     const found = await findRollout(from, pos.rolloutId);
     if (found.file === undefined) {
-      return { problem: found.compressed !== undefined ? `rollout ${pos.rolloutId} is compressed (.jsonl.zst) and Node ${process.versions.node} has no zstd decoder (Node 22.15 or later has one)` : `rollout ${pos.rolloutId} was not found` };
+      return { problem: found.compressed !== undefined ? `rollout ${pos.rolloutId} is compressed (.jsonl.zst) and Node ${process.versions.node} has no zstd decoder (Node 22.15 or later (23.8 or later on Node 23) has one)` : `rollout ${pos.rolloutId} was not found` };
     }
     const header = await firstRecord(found.file, options);
     if (typeof header === 'string') return { problem: `rollout ${pos.rolloutId} ${header}` };

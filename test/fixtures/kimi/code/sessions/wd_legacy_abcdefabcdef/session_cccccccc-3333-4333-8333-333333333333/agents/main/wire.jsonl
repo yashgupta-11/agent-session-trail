@@ -1,0 +1,8 @@
+{"type":"metadata","protocol_version":"1.0","created_at":1795913600000}
+{"type":"turn.prompt","agentId":"main","input":[{"type":"text","text":"List the files."}],"origin":{"kind":"user"},"time":1795913600000}
+{"type":"context.append_message","message":{"role":"user","content":[{"type":"text","text":"List the files."}],"toolCalls":[]}}
+{"type":"context.append_message","message":{"role":"assistant","content":[{"type":"think","think":"Use the shell."},{"type":"text","text":"Listing."}],"toolCalls":[{"type":"function","id":"call_x","function":{"name":"Shell","arguments":"{\"command\": \"ls\"}"}}]}}
+{"type":"context.append_message","message":{"role":"tool","content":[{"type":"text","text":"a.txt"}],"toolCalls":[],"toolCallId":"call_x"}}
+{"type":"context.append_message","message":{"role":"assistant","content":[{"type":"text","text":"One file: a.txt."}],"toolCalls":[]}}
+{"type":"turn.ended","agentId":"main","turnId":0,"reason":"completed","time":1795913600000}
+{"type":"token_counting.measured","agentId":"main","length":4,"tokens":1200,"time":1795913600000}

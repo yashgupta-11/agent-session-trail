@@ -1,0 +1,7 @@
+{"role": "_system_prompt", "content": "You are Kimi."}
+{"role": "_checkpoint", "id": 0}
+{"role": "user", "content": "Explain tsconfig."}
+{"role": "assistant", "content": [{"type": "think", "think": "Read it first.", "encrypted": null}, {"type": "text", "text": "Reading it."}], "tool_calls": [{"type": "function", "id": "call_o", "function": {"name": "ReadFile", "arguments": "{\"path\": \"tsconfig.json\"}"}}]}
+{"role": "tool", "content": [{"type": "text", "text": "{\"strict\": true}"}], "tool_call_id": "call_o"}
+{"role": "_usage", "token_count": 1500}
+{"role": "assistant", "content": "Strict mode is on."}

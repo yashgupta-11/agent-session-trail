@@ -1,0 +1,9 @@
+{"type":"metadata","protocol_version":"9.0","created_at":1796000000000,"min_protocol_version":"9.0"}
+{"type":"turn.prompt","agentId":"main","input":[{"type":"text","text":"Go."}],"origin":{"kind":"telepathy"},"promptId":"p","turnId":0,"mood":"calm","time":1796000000001}
+{"type":"warp.drive","agentId":"main","time":1796000000002}
+{"type":"context.append_loop_event","agentId":"main","event":{"type":"step.teleport","uuid":"s"},"time":1796000000003}
+{"type":"context.append_loop_event","agentId":"main","event":{"type":"content.part","uuid":"p1","stepUuid":"s","part":{"type":"hologram","beam":1}},"time":1796000000004}
+{"type":"usage.record","agentId":"main","model":"kimi-code/kimi-for-coding","usage":{"inputOther":10,"output":2,"inputCacheRead":0,"inputCacheCreation":0,"inputAudio":5},"usageScope":"turn","time":1796000000005}
+{"type":"usage.record","agentId":"main","model":"kimi-code/kimi-for-coding","usage":{"inputOther":"10","output":2,"inputCacheRead":0,"inputCacheCreation":0},"usageScope":"turn","time":1796000000006}
+{"timestamp":1765000000.25,"message":{"type":"TeleportBegin","payload":{}}}
+{"timestamp":1765000001.25,"message":{"type":"StatusUpdate","payload":{"token_usage":{"input_other":5,"output":1,"input_cache_read":0,"input_cache_creation":0},"message_id":"m","battery":90}}}

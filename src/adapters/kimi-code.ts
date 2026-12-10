@@ -110,7 +110,12 @@ import type { Adapter, RecordParser, RecordResult } from './types.js';
  * Usage, Kimi CLI: `StatusUpdate.token_usage`, written once per model step
  * (soul/kimisoul.py) with kosong's `TokenUsage {input_other, output,
  * input_cache_read, input_cache_creation}`: `input_other` excludes cache
- * reads and writes, `output` is the total output. Compaction requests write
+ * reads and writes, `output` is the total output. One exception the log
+ * cannot show: kosong's Gemini provider (contrib/chat_provider/
+ * google_genai.py, `usage`) writes the whole `prompt_token_count` as
+ * `input_other` (cache reads included, so they count twice) and
+ * `candidates_token_count` as `output` (thoughts left out). The log names no
+ * provider, so such calls are read as written. Compaction requests write
  * no usage. dedupeKey `kimi-code:<message_id>` (the provider's message id).
  * Since subagents/store.py, a subagent's events are written to its own
  * `subagents/<id>/wire.jsonl` (created, empty, when the subagent is
@@ -304,6 +309,16 @@ function attachment(type: string, url: string | undefined): Attachment {
   return defined({ type: kind, source: url });
 }
 
+/** `<path>:type` when a content field is present but is neither a part list nor a string, so moved content is drift, never silently empty. */
+function checkContent(v: unknown, path: string, out: string[]): void {
+  if (v !== undefined && v !== null && typeof v !== 'string' && !Array.isArray(v)) out.push(`${path}:type`);
+}
+
+/** `<path>:type` when a list field is present but is not an array. */
+function checkList(v: unknown, path: string, out: string[]): void {
+  if (v !== undefined && v !== null && !Array.isArray(v)) out.push(`${path}:type`);
+}
+
 function partsText(p: Parts): string {
   return p.texts.join('\n');
 }
@@ -417,6 +432,7 @@ class CodeParser {
         return result(events, type, 'mapped', unknownFields);
       }
       case 'turn.ended': {
+        checkList(rec.modelSteps, 'modelSteps', unknownFields);
         events.push(...this.release(rec));
         const reason = str(rec.reason);
         const turnId = num(rec.turnId);
@@ -508,6 +524,8 @@ class CodeParser {
       return { events: [{ kind: 'unknown', ...base, reason: 'unknown_content_type', type: `${type}:${role ?? '<no role>'}`, raw: rec }], type, status: 'unknown', unknownFields };
     }
     unknownFields.push(...unknownKeys(m, KC_MESSAGE_FIELDS, 'message.'));
+    checkContent(m.content, 'message.content', unknownFields);
+    checkList(m.toolCalls, 'message.toolCalls', unknownFields);
     this.checkUsage(obj(m.usage), 'message.usage.', unknownFields);
     const fieldsOut = { prefix: 'message.', out: unknownFields };
     const p = readParts(m.content, KC_PART_FIELDS, fieldsOut);
@@ -614,6 +632,7 @@ class CodeParser {
       case 'tool.result': {
         const r = obj(ev.result);
         if (r) unknownFields.push(...unknownKeys(r, KC_TOOL_RESULT_FIELDS, 'event.result.'));
+        checkContent(r?.output, 'event.result.output', unknownFields);
         const callId = str(ev.toolCallId) ?? this.tools.synthetic();
         const name = this.tools.get(callId);
         const out = outputText(r?.output);
@@ -738,6 +757,7 @@ class CliParser {
     switch (type) {
       case 'TurnBegin':
       case 'SteerInput': {
+        checkContent(p.user_input, `${prefix}user_input`, out);
         const parts = readParts(p.user_input, KL_PART_FIELDS, { prefix, out });
         out.push(...parts.unknown.map((t) => `${prefix}part:${t}`));
         if (type === 'TurnBegin') events.push({ kind: 'turn', ...base, phase: 'start' });
@@ -808,6 +828,7 @@ class CliParser {
       case 'ToolResult': {
         const rv = obj(p.return_value);
         if (rv) out.push(...unknownKeys(rv, KL_RETURN_FIELDS, `${prefix}return_value.`));
+        checkContent(rv?.output, `${prefix}return_value.output`, out);
         const callId = str(p.tool_call_id) ?? this.tools.synthetic();
         const name = this.tools.get(callId);
         const o = outputText(rv?.output);
@@ -857,6 +878,8 @@ class CliParser {
     const base: Base = { line };
     if (!KL_CONTEXT_ROLES.has(role)) return unknownRecord(rec, base, type);
     const unknownFields = unknownKeys(rec, KL_CONTEXT_FIELDS);
+    checkContent(rec.content, 'content', unknownFields);
+    checkList(rec.tool_calls, 'tool_calls', unknownFields);
     const events: SessionEvent[] = [];
     if (role.startsWith('_')) {
       // _system_prompt, _checkpoint, and _usage (the context size, not a model call).

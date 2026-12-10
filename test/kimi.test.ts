@@ -288,6 +288,8 @@ test('kimi-code: truncated and invalid lines yield unknown events, never a throw
       '{"type":"usage.record","agentId":"main","model":"m","usage":{"inputOther":-5,"output":1},"time":2}',
       '{"type":"context.append_message","message":{"role":"user","content":"oops"}}',
       '{"type":"turn.ended","modelSteps":[null,7],"time":3}',
+      '{"type":"context.append_message","message":{"role":"assistant","content":5,"toolCalls":"x"}}',
+      '{"type":"turn.ended","modelSteps":{"a":1},"time":4}',
       '{"type":"context.app',
       'null',
       '{"timestamp": 1.5, "message": {"type": "StatusUpdate", "payload": {"token_usage": {"input_other": "x"}}}}',
@@ -299,13 +301,18 @@ test('kimi-code: truncated and invalid lines yield unknown events, never a throw
     ['usage.record', 'unknown'],
     ['context.append_message', 'mapped'],
     ['turn.ended', 'mapped'],
+    ['context.append_message', 'mapped'],
+    ['turn.ended', 'mapped'],
     ['<invalid-json>', 'invalid'],
     ['<not-an-object>', 'invalid'],
     ['StatusUpdate', 'mapped'],
   ]);
-  assert.deepEqual(reports[6]!.unknownFields, ['message.payload.token_usage:type']);
+  // Content or lists of another type are drift, not silently empty.
+  assert.deepEqual(reports[4]!.unknownFields, ['message.content:type', 'message.toolCalls:type']);
+  assert.deepEqual(reports[5]!.unknownFields, ['modelSteps:type']);
+  assert.deepEqual(reports[8]!.unknownFields, ['message.payload.token_usage:type']);
   assert.equal(ofKind(events, 'usage').length, 0);
-  assert.deepEqual(ofKind(events, 'message').map((m) => m.text), ['oops']);
+  assert.deepEqual(ofKind(events, 'message').map((m) => m.text), ['oops', '']);
 });
 
 function rng(seed: number) {

@@ -8,7 +8,7 @@ Status: version 0.1.2. The API may change before 1.0 (see [Stability](#stability
 
 What the package provides:
 
-- Thirteen agents behind one schema.
+- Fourteen agents behind one schema.
 - A `doctor` command that reports, per agent and agent version, every record type and field the adapters do not know, with `--strict` for CI and `--redact` for pasting a report into a public issue (`--redact` replaces every path with the agent name and a short hash).
 - Token usage mapped to one rule for every agent, including agents that changed their own rule over time (the adapters apply the rule in force when each record was written).
 - Model calls copied into resumed and forked sessions are counted once.
@@ -39,6 +39,7 @@ Installing the package provides the `agent-session-trail` command. `npx agent-se
 | Goose | `sessions/sessions.db` in its data folders | SQLite | Published DDL and fixtures |
 | Cursor | `User/globalStorage/state.vscdb` in Cursor's user folder; `~/.cursor` for the Agent CLI | SQLite key-value rows; JSONL transcripts | Other parsers and fixtures |
 | Kimi Code | `~/.kimi-code/sessions`, `KIMI_CODE_HOME`, the Kimi desktop app's runtime home; `~/.kimi/sessions` and `KIMI_SHARE_DIR` for the older Kimi CLI | JSONL wire logs; JSONL context files | Published source and fixtures |
+| Pi | `~/.pi/agent/sessions`, `PI_CODING_AGENT_SESSION_DIR`, `PI_CODING_AGENT_DIR` | JSONL tree | Published source and fixtures |
 
 Every location honours the environment variable the agent itself reads, and every default resolves under a `home` option, so tests and tools can point the library at any folder. [docs/formats.md](docs/formats.md) holds the per-agent source trail: where each agent stores history, its record shapes, the source files that write them and other parsers.
 
@@ -229,6 +230,7 @@ Steps for a new agent:
 | Goose | No | aaif-goose/goose DDL and source |
 | Cursor | No | Reverse-engineered: codeburn and jazzyalex/agent-sessions parsers; token counts are zero in current builds |
 | Kimi Code and Kimi CLI | No | MoonshotAI/kimi-code source and its generated wire record manifest; MoonshotAI/kimi-cli source |
+| Pi | No | earendil-works/pi source and session format docs |
 
 ## Stability
 

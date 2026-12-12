@@ -22,6 +22,7 @@ No file written by these agents had been read when this was written: field lists
 | 14 | Qwen Code | Implemented (`qwen-code`) |
 | 14 | Kimi Code and Kimi CLI | Implemented (`kimi-code`) |
 | 14 | OpenHands, Zed, Crush, Factory Droid, Augment Auggie, Devin, Kiro | Not implemented |
+| 16 | Pi | Implemented (`pi`) |
 
 Pinned commits used below (shallow clones read 2026-12-04):
 
@@ -44,6 +45,7 @@ Pinned commits used below (shallow clones read 2026-12-04):
 | ccusage/ccusage (was ryoppippi/ccusage) | b3a135bdd32461b2f18d51c84825776efeaf44c9 | 2026-12-04 |
 | Piebald-AI/splitrail | 7e27f21296ee33f764d0e1df4e3d2233fd99af4d | 2026-11-26 |
 | jazzyalex/agent-sessions | 387c34adef39852e24a9c9310427bc5987299b29 | 2026-12-03 |
+| earendil-works/pi | 3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2 | n/a |
 
 ## 1. Gemini CLI (google-gemini/gemini-cli), implemented
 
@@ -319,6 +321,23 @@ Closed-source CLIs covered only by other parsers (paths from the parser source, 
 | splitrail | Rust | Gemini, OpenCode, Cline, Roo, Kilo (CLI and extension), Copilot (CLI and Chat), Qwen, Antigravity, Pi | [src/analyzers/](https://github.com/Piebald-AI/splitrail/tree/7e27f21296ee33f764d0e1df4e3d2233fd99af4d/src/analyzers) |
 | jazzyalex/agent-sessions | Swift (macOS app) | Gemini, OpenCode, Cursor, Copilot CLI, Droid, Hermes, OpenClaw, Pi; full transcripts, not just usage | [source tree](https://github.com/jazzyalex/agent-sessions/tree/387c34adef39852e24a9c9310427bc5987299b29) |
 | Cline SDK session import | TypeScript | imports Claude Code, Codex, OpenCode sessions into Cline | [session-import/](https://github.com/cline/cline/tree/fa6a3452b84b64cf6b04c59aebdb42f1386c540a/sdk/packages/core/src/services/session-import) |
+
+## 16. Pi (earendil-works/pi), implemented
+
+Open source. Source read at [3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2](https://github.com/earendil-works/pi/tree/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2).
+
+Where history lives
+- `~/.pi/agent/sessions/--<cwd, with /, \ and : replaced by ->--/<timestamp>_<sessionId>.jsonl` on every OS. The agent folder is `PI_CODING_AGENT_DIR`, else `~/.pi/agent` ([docs/session-format.md](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/coding-agent/docs/session-format.md), [config.ts](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/coding-agent/src/config.ts), `getDefaultSessionDirPath` in [session-manager.ts](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/coding-agent/src/core/session-manager.ts)). The session id defaults to a UUID, and `--session-id` can replace it.
+- `--session-dir`, `PI_CODING_AGENT_SESSION_DIR` and the `sessionDir` setting in `<agent dir>/settings.json` move all sessions to one flat folder. A `/fork`, `/clone` or `newSession({parentSession})` header names its original file in `parentSession`.
+
+Format and versioning
+- One JSONL file per session, append-only. Line 1 is `SessionHeader {type:"session", version, id, timestamp, cwd, parentSession?}` (not part of the tree); later lines are `SessionEntryBase {type, id, parentId, timestamp}` entries linked into a tree, so branches stay in one file ([docs/session-format.md](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/coding-agent/docs/session-format.md)). Version 1 was linear, v2 added id/parentId, v3 renamed the message role `hookMessage` to `custom`; Pi migrates older files on load ([session-manager.ts](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/coding-agent/src/core/session-manager.ts), `migrateV1ToV2` and `migrateV2ToV3`).
+- Entry types: `message`, `model_change`, `thinking_level_change`, `usage`, `compaction`, `context_edit`, `branch_summary`, `custom`, `custom_message`, `label`, `session_info`. A `message` holds an `AgentMessage` with role `system`, `user`, `assistant`, `toolResult`, `bashExecution`, `custom` or the two generated roles `branchSummary`/`compactionSummary` ([docs/message-types.md](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/coding-agent/docs/message-types.md)). System messages replay the prompt sections and tool list; a compaction stores a summary, `firstKeptEntryId`, `tokensBefore`, an optional system checkpoint and usage; a context edit replaces or omits one earlier entry's content on its branch.
+- Usage: assistant messages carry pi-ai `Usage {input, output, cacheRead, cacheWrite, cacheWrite1h?, reasoning?, totalTokens, cost{input, output, cacheRead, cacheWrite, total, totalFromProvider?}}` ([ai/src/types.ts](https://github.com/earendil-works/pi/blob/3d5c66a8c353f3806ce46e78ee0b9ff2153ea0e2/packages/ai/src/types.ts)). `input` excludes cache reads and writes; `reasoning` and `imageOutput` are subsets of `output`; `cacheWrite1h` is a subset of `cacheWrite`. Costs are in dollars, from the model price table or, when `totalFromProvider` is set, the provider's billed amount. `usage` entries, compactions, branch summaries and tool results can carry the same usage object; Pi counts all of them in session totals.
+- The adapter keeps entry ids as dedupe keys (`pi:<id>`), since a fork copies entries with their ids. Inferences and role choices are listed in the header of `src/adapters/pi.ts`.
+
+Existing parsers
+- ccusage [rust/adapters/pi](https://github.com/ccusage/ccusage/tree/b3a135bdd32461b2f18d51c84825776efeaf44c9/rust/adapters), splitrail [analyzers/pi.rs](https://github.com/Piebald-AI/splitrail/tree/7e27f21296ee33f764d0e1df4e3d2233fd99af4d/src/analyzers), jazzyalex/agent-sessions Pi parser. Forks of Pi write the same format in their own folders (for example Oh My Pi under `~/.omp/agent/sessions`); they are a follow-up.
 
 ## Not verified
 

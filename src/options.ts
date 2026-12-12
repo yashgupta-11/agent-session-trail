@@ -70,6 +70,10 @@ export interface FindOptions {
   kimiCodeHomes?: readonly string[];
   /** The older Kimi CLI's share folder (holding `sessions/` and `kimi.json`). Default: KIMI_SHARE_DIR, else `~/.kimi`. */
   kimiShareDir?: string;
+  /** OpenHands conversations folder. Default: OPENHANDS_CONVERSATIONS_DIR, else OPENHANDS_PERSISTENCE_DIR/conversations, else `~/.openhands/conversations`. */
+  openhandsConversationsDir?: string;
+  /** OpenHands persistence folder (holding `conversations/`). Default: OPENHANDS_PERSISTENCE_DIR, else `~/.openhands`. */
+  openhandsPersistenceDir?: string;
   /** Include archived sessions (Codex `archived_sessions/`). Default true. */
   includeArchived?: boolean;
   /** Include subagent transcripts. Default true. */

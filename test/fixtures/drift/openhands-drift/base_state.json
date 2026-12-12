@@ -1,0 +1,43 @@
+{
+  "id": "bbbbbbbb-0000-4000-8000-000000000002",
+  "agent": {
+    "llm": {
+      "model": "gpt-5.5"
+    }
+  },
+  "workspace": {
+    "working_dir": "/work/drift"
+  },
+  "persistence_dir": "/work/drift/conversations",
+  "future_state": true,
+  "stats": {
+    "usage_to_metrics": {
+      "main": {
+        "model_name": "gpt-5.5",
+        "accumulated_cost": 0.001,
+        "costs": [
+          {
+            "model": "gpt-5.5",
+            "cost": 0.001,
+            "timestamp": 1796119200.0
+          }
+        ],
+        "token_usages": [
+          {
+            "model": "gpt-5.5",
+            "prompt_tokens": 10,
+            "completion_tokens": 2,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 0,
+            "context_window": 8000,
+            "per_turn_token": 12,
+            "response_id": "resp_future",
+            "future_tokens": 7
+          }
+        ],
+        "future_metric": 1
+      }
+    }
+  }
+}

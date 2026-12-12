@@ -38,6 +38,7 @@ Installing the package provides the `agent-session-trail` command. `npx agent-se
 | Continue | `~/.continue/sessions` | JSON | Published types and fixtures |
 | Goose | `sessions/sessions.db` in its data folders | SQLite | Published DDL and fixtures |
 | Cursor | `User/globalStorage/state.vscdb` in Cursor's user folder; `~/.cursor` for the Agent CLI | SQLite key-value rows; JSONL transcripts | Other parsers and fixtures |
+| Mistral Vibe (2.x) | `~/.vibe/logs/session` or `$VIBE_HOME/logs/session` | `meta.json` and `messages.jsonl` | Published source and synthetic fixtures; not checked against a live install |
 | Kimi Code | `~/.kimi-code/sessions`, `KIMI_CODE_HOME`, the Kimi desktop app's runtime home; `~/.kimi/sessions` and `KIMI_SHARE_DIR` for the older Kimi CLI | JSONL wire logs; JSONL context files | Published source and fixtures |
 
 Every location honours the environment variable the agent itself reads, and every default resolves under a `home` option, so tests and tools can point the library at any folder. [docs/formats.md](docs/formats.md) holds the per-agent source trail: where each agent stores history, its record shapes, the source files that write them and other parsers.
@@ -228,6 +229,7 @@ Steps for a new agent:
 | Continue | No | continuedev/continue types |
 | Goose | No | aaif-goose/goose DDL and source |
 | Cursor | No | Reverse-engineered: codeburn and jazzyalex/agent-sessions parsers; token counts are zero in current builds |
+| Mistral Vibe (2.x pair of session files) | No | Mistral Vibe v2.9.6 source, synthetic fixtures only |
 | Kimi Code and Kimi CLI | No | MoonshotAI/kimi-code source and its generated wire record manifest; MoonshotAI/kimi-cli source |
 
 ## Stability

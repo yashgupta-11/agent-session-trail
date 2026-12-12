@@ -70,6 +70,10 @@ export interface FindOptions {
   kimiCodeHomes?: readonly string[];
   /** The older Kimi CLI's share folder (holding `sessions/` and `kimi.json`). Default: KIMI_SHARE_DIR, else `~/.kimi`. */
   kimiShareDir?: string;
+  /** Vibe home. Default: VIBE_HOME, else ~/.vibe. */
+  vibeHome?: string;
+  /** Directory holding Vibe 2.x sessions. Overrides the default <vibeHome>/logs/session. */
+  vibeSessionDir?: string;
   /** Include archived sessions (Codex `archived_sessions/`). Default true. */
   includeArchived?: boolean;
   /** Include subagent transcripts. Default true. */
